@@ -41,9 +41,7 @@ The experimental architecture explores several interconnected components:
 ### Three-Tier Compliance Architecture
 
 ![Three-Tier Compliance Architecture](assets/three_tier_compliance_architecture.png)
-This repository will contain selected architecture diagrams, screenshots, synthetic examples, and technical explanations.
 
-The complete development implementation is maintained separately.
 
 ## Development
 
