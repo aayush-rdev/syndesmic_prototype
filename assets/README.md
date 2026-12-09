@@ -3,13 +3,15 @@
 This directory contains selected visual materials illustrating the architecture, experimental outputs, and technical exploration of Syndesmic.
 
 ## Visual Materials
-### Regulatory Relationship Visualization
+## Demonstrations
 
-![Regulatory Impact Map](assets/YOUR-FIRST-FILENAME.png)
+### GraphRAG Impact Map
 
-### Organizational Document Dependencies
+![GraphRAG Impact Map](assets/graphrag_impact_map.png)
 
-![Document Dependency Map](assets/YOUR-SECOND-FILENAME.png)
+### Three-Tier Compliance Architecture
+
+![Three-Tier Compliance Architecture](assets/three_tier_compliance_architecture.png)
 
 ### Regulatory Impact Map
 An illustrative graph visualization showing relationships between a selected HIPAA regulatory provision and its associated subsections.
