@@ -55,4 +55,4 @@ Demonstrations use synthetic documents and fictional organizational information.
 
 ## Copyright
 
-Copyright © 2026 Syndesmic project author. All rights reserved unless otherwise stated.
+Copyright © 2026 aayush-rdev. All rights reserved unless otherwise stated.
