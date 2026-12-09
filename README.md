@@ -32,7 +32,15 @@ The experimental architecture explores several interconnected components:
 5. AI-assisted explanations
 
 ## Demonstrations
+## Demonstrations
 
+### GraphRAG Impact Map
+
+![GraphRAG Impact Map](assets/graphrag_impact_map.png)
+
+### Three-Tier Compliance Architecture
+
+![Three-Tier Compliance Architecture](assets/three_tier_compliance_architecture.png)
 This repository will contain selected architecture diagrams, screenshots, synthetic examples, and technical explanations.
 
 The complete development implementation is maintained separately.
