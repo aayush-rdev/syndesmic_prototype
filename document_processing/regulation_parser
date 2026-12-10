@@ -1,0 +1,123 @@
+import json
+import re
+from pathlib import Path
+
+
+INPUT_FILE = Path("outputs/hipaa_regulations.txt")
+OUTPUT_FILE = Path("outputs/regulations.json")
+APPENDIX_FILE = Path("outputs/appendices.txt")
+
+# Match the actual CFR section headings, not subsection references such as
+# § 164.102(a). The negative lookahead excludes a parenthetical immediately
+# after the three-digit section number.
+SECTION_PATTERN = re.compile(
+    r"(?m)^[ \t]*§[ \t]*164\.(\d{3})(?![ \t]*\()[ \t]+([^\r\n]+)"
+)
+
+
+def parse_regulations(
+    input_file=INPUT_FILE,
+    output_file=OUTPUT_FILE,
+    appendix_file=APPENDIX_FILE,
+):
+    input_file = Path(input_file)
+    output_file = Path(output_file)
+    appendix_file = Path(appendix_file)
+
+    if not input_file.exists():
+        raise FileNotFoundError(f"Could not find extracted text file: {input_file}")
+
+    text = input_file.read_text(encoding="utf-8")
+
+    # Remove repeated Federal Register page headers one line at a time.
+    text = re.sub(
+        r"(?m)^[ \t]*45 CFR Part 164 \(up to date as of [^\r\n]*\)[ \t]*\r?\n?",
+        "",
+        text,
+    )
+
+    # The contents page appears before the actual regulatory text. Start at
+    # the first actual section heading, §164.102 Statutory basis.
+    # Find all occurrences of § 164.102 to bypass the Table of Contents entry
+    matches_102 = list(
+        re.finditer(
+            r"(?m)^[ \t]*§[ \t]*164\.102[ \t]+Statutory basis\b",
+            text,
+            re.IGNORECASE,
+        )
+    )
+
+    if len(matches_102) > 1:
+        # Use the second occurrence, which is the actual start of the body text
+        start_pos = matches_102[1].start()
+    elif len(matches_102) == 1:
+        start_pos = matches_102[0].start()
+    else:
+        raise ValueError(
+            "Could not locate the beginning of the actual regulations "
+            "(§ 164.102 Statutory basis)."
+        )
+
+    text = text[start_pos:]
+    matches = list(SECTION_PATTERN.finditer(text))
+
+    if not matches:
+        raise ValueError("No CFR section headings were found.")
+
+    regulations = []
+    appendix_parts = []
+    seen_sections = set()
+
+    for index, match in enumerate(matches):
+        section = f"164.{match.group(1)}"
+        if section in seen_sections:
+            raise ValueError(
+                f"Duplicate section heading detected: {section}. "
+                "Inspect the extracted text before continuing."
+            )
+        seen_sections.add(section)
+
+        start = match.start()
+        end = matches[index + 1].start() if index + 1 < len(matches) else len(text)
+        content = text[start:end].strip()
+
+        # Separate appendix material from the regulatory section text.
+        appendix_match = re.search(
+            r"(?m)^[ \t]*Appendix [A-Z]\b",
+            content,
+        )
+        if appendix_match:
+            appendix_parts.append(content[appendix_match.start():].strip())
+            content = content[:appendix_match.start()].strip()
+
+        heading = match.group(2).strip().rstrip(".")
+        if not content:
+            raise ValueError(f"Section {section} has empty content.")
+
+        regulations.append({
+            "section": section,
+            "heading": heading,
+            "content": content,
+        })
+
+    # Create output folders before writing any files.
+    output_file.parent.mkdir(parents=True, exist_ok=True)
+    appendix_file.parent.mkdir(parents=True, exist_ok=True)
+
+    with output_file.open("w", encoding="utf-8") as f:
+        json.dump(regulations, f, indent=4, ensure_ascii=False)
+
+    appendix_file.write_text(
+        "\n\n".join(appendix_parts),
+        encoding="utf-8",
+    )
+
+    print(f"Regulations identified: {len(regulations)}")
+    print(f"Saved to: {output_file}")
+    print(f"Appendix material saved to: {appendix_file}")
+
+    return regulations
+
+
+if __name__ == "__main__":
+    parse_regulations()
