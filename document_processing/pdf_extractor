@@ -1,0 +1,46 @@
+
+from pathlib import Path
+from pypdf import PdfReader
+
+
+def extract_pdfs(data_folder="data"):
+    data_path = Path(data_folder)
+
+    if not data_path.exists():
+        raise FileNotFoundError(f"Folder not found: {data_path}")
+
+    extracted_documents = {}
+
+    for pdf_file in data_path.glob("*.pdf"):
+        print(f"Processing: {pdf_file.name}")
+
+        reader = PdfReader(str(pdf_file))
+
+        text = ""
+
+        for page_number, page in enumerate(reader.pages, start=1):
+            page_text = page.extract_text(extraction_mode="layout") or ""
+            text += page_text + "\n"
+
+        extracted_documents[pdf_file.name] = text
+
+        print(f"Extracted {len(text)} characters")
+
+    return extracted_documents
+
+
+
+if __name__ == "__main__":
+    documents = extract_pdfs()
+
+    output_folder = Path("outputs")
+    output_folder.mkdir(exist_ok=True)
+
+    for filename, text in documents.items():
+        output_file = output_folder / f"{Path(filename).stem}.txt"
+        output_file.write_text(text, encoding="utf-8")
+        print(f"Saved: {output_file}")
+
+    print("\nExtraction complete!")
+    print(f"PDFs processed: {len(documents)}")
+
