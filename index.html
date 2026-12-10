@@ -1,1 +1,298 @@
 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Syndesmic | Document Intelligence</title>
+<meta name="description" content="Syndesmic explores document dependency intelligence for interconnected healthcare documentation.">
+
+<style>
+:root {
+  --bg: #080e19;
+  --panel: #111c2d;
+  --text: #f3f6fc;
+  --muted: #a5b2c5;
+  --accent: #68a9ff;
+  --border: #26364d;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, Arial, sans-serif;
+  line-height: 1.7;
+}
+a { color: inherit; text-decoration: none; }
+.container { width: min(1100px, 90%); margin: auto; }
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--border);
+}
+.logo { font-size: 23px; font-weight: 800; letter-spacing: 2px; }
+.logo span { color: var(--accent); }
+.nav-links { display: flex; gap: 25px; color: var(--muted); font-size: 14px; }
+.nav-links a:hover { color: white; }
+
+.hero { padding: 110px 0 90px; max-width: 850px; }
+.eyebrow {
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 12px;
+  font-weight: bold;
+}
+h1 {
+  font-size: clamp(42px, 7vw, 72px);
+  line-height: 1.08;
+  margin: 22px 0;
+  letter-spacing: -2px;
+}
+h1 span { color: var(--accent); }
+.hero p, .section-intro {
+  color: var(--muted);
+  font-size: 18px;
+  max-width: 680px;
+}
+.buttons { display: flex; gap: 14px; margin-top: 32px; flex-wrap: wrap; }
+.btn {
+  padding: 12px 21px;
+  border-radius: 7px;
+  background: var(--accent);
+  color: #07101e;
+  font-weight: bold;
+}
+.btn.secondary {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: white;
+}
+
+section { padding: 75px 0; border-top: 1px solid var(--border); }
+.section-label { color: var(--accent); font-size: 12px; letter-spacing: 2px; font-weight: bold; }
+h2 { font-size: 34px; margin: 12px 0; }
+.section-intro { font-size: 16px; margin-bottom: 35px; }
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+}
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 25px;
+}
+.card .number { color: var(--accent); font-size: 13px; font-weight: bold; }
+.card h3 { margin: 12px 0 8px; font-size: 19px; }
+.card p { color: var(--muted); font-size: 14px; }
+
+.workflow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  background: var(--panel);
+  padding: 28px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.workflow div {
+  flex: 1;
+  min-width: 120px;
+  text-align: center;
+}
+.workflow strong { display: block; color: var(--accent); }
+.workflow small { color: var(--muted); }
+
+.demo {
+  min-height: 190px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  border: 1px dashed #49617e;
+  border-radius: 12px;
+  background: var(--panel);
+  padding: 30px;
+}
+.demo p { color: var(--muted); }
+
+.tech-list { display: flex; flex-wrap: wrap; gap: 10px; }
+.tech-list span {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 30px;
+  padding: 8px 15px;
+  color: #c7d7ed;
+  font-size: 13px;
+}
+
+footer {
+  padding: 35px 0;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 13px;
+}
+footer a { color: var(--accent); }
+
+@media(max-width:650px) {
+  .nav-links { gap: 12px; font-size: 12px; }
+  .hero { padding: 75px 0; }
+  .workflow { flex-direction: column; }
+  .workflow div { width: 100%; }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<nav>
+  <a class="logo" href="#">SYN<span>DESMIC</span></a>
+  <div class="nav-links">
+    <a href="#problem">Problem</a>
+    <a href="#technology">Technology</a>
+    <a href="#demo">Demo</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="eyebrow">Document Intelligence Project</div>
+  <h1>Understand how your <span>documents connect.</span></h1>
+  <p>
+    Syndesmic is a document intelligence project exploring how
+    interconnected healthcare documentation can be analyzed to
+    identify potential downstream impacts when requirements change.
+  </p>
+  <div class="buttons">
+    <a class="btn" href="#demo">Explore the project</a>
+    <a class="btn secondary"
+       href="https://github.com/aayush-rdev/syndesmic-showcase"
+       target="_blank">View GitHub</a>
+  </div>
+</header>
+
+<section id="problem">
+  <div class="section-label">01 / THE PROBLEM</div>
+  <h2>Documents don't exist in isolation.</h2>
+  <p class="section-intro">
+    Healthcare organizations work with interconnected agreements,
+    policies, and supporting documentation. A change in one document
+    may create a need to review others.
+  </p>
+  <div class="cards">
+    <article class="card">
+      <div class="number">CHALLENGE 01</div>
+      <h3>Fragmented information</h3>
+      <p>Important references and dependencies can be spread across many documents.</p>
+    </article>
+    <article class="card">
+      <div class="number">CHALLENGE 02</div>
+      <h3>Manual review</h3>
+      <p>Finding relevant relationships across a collection of documents can be time-consuming.</p>
+    </article>
+    <article class="card">
+      <div class="number">CHALLENGE 03</div>
+      <h3>Understanding impact</h3>
+      <p>Teams need a clearer way to investigate which documents may warrant further review.</p>
+    </article>
+  </div>
+</section>
+
+<section id="technology">
+  <div class="section-label">02 / THE APPROACH</div>
+  <h2>From documents to insights.</h2>
+  <p class="section-intro">
+    Syndesmic combines document processing, relationship analysis,
+    and language-model-assisted explanations.
+  </p>
+
+  <div class="workflow">
+    <div><strong>01</strong><b>Document input</b><br><small>PDF documents</small></div>
+    <div><strong>→</strong></div>
+    <div><strong>02</strong><b>Extraction</b><br><small>Text processing</small></div>
+    <div><strong>→</strong></div>
+    <div><strong>03</strong><b>Analysis</b><br><small>Relationships and dependencies</small></div>
+    <div><strong>→</strong></div>
+    <div><strong>04</strong><b>Explanation</b><br><small>LLM-assisted findings</small></div>
+  </div>
+
+  <div style="height:25px"></div>
+  <div class="cards">
+    <article class="card">
+      <h3>Document processing</h3>
+      <p>Extracting and preparing text from PDF documents for analysis.</p>
+    </article>
+    <article class="card">
+      <h3>Dependency intelligence</h3>
+      <p>Exploring connections between documents and identifying potentially affected material.</p>
+    </article>
+    <article class="card">
+      <h3>LLM-assisted explanations</h3>
+      <p>Making analysis results easier to interpret through explanations and supporting references.</p>
+    </article>
+  </div>
+</section>
+
+<section id="demo">
+  <div class="section-label">03 / PRODUCT DEMONSTRATION</div>
+  <h2>See the project in action.</h2>
+  <p class="section-intro">
+    A demonstration of the current Syndesmic application and its
+    document-analysis workflow.
+  </p>
+  <div class="demo">
+    <div>
+      <h3>Demonstration coming soon</h3>
+      <p>Replace this area with screenshots or a link to your recorded product walkthrough.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="section-label">04 / TECHNOLOGY</div>
+  <h2>Built through experimentation.</h2>
+  <p class="section-intro">
+    The project combines software development, document processing,
+    and AI-assisted analysis.
+  </p>
+  <div class="tech-list">
+    <span>Python</span>
+    <span>PDF Processing</span>
+    <span>Document Analysis</span>
+    <span>LLMs</span>
+    <span>Information Retrieval</span>
+    <span>Web Development</span>
+  </div>
+</section>
+
+<section>
+  <div class="section-label">05 / EXPLORE</div>
+  <h2>Follow the development.</h2>
+  <p class="section-intro">
+    Syndesmic is an independently developed project.
+    Explore the source code and follow its progress.
+  </p>
+  <div class="buttons">
+    <a class="btn"
+       href="https://github.com/aayush-rdev/syndesmic-showcase"
+       target="_blank">Explore the repository</a>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Syndesmic · Independent student-built technology project</p>
+  <p style="margin-top:8px">Research and development project. Not a certified healthcare compliance system or legal advice.</p>
+</footer>
+
+</div>
+</body>
+</html>
