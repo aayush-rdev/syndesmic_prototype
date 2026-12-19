@@ -3,13 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Syndesmic — Healthcare Compliance Intelligence</title>
+  <title>Syndesmic — Three-Tier Compliance Intelligence</title>
   <style>
     :root {
       --bg-950: #050612;
       --bg-900: #080b1f;
-      --bg-800: #0e1330;
-      --card: rgba(15, 20, 48, 0.88);
+      --card: rgba(15, 20, 48, 0.9);
       --card-solid: #111738;
       --border: rgba(139, 122, 255, 0.22);
       --border-bright: rgba(155, 135, 255, 0.5);
@@ -17,8 +16,7 @@
       --muted: #9aa4c7;
       --violet: #7c5cff;
       --violet-bright: #9d85ff;
-      --violet-glow: rgba(124, 92, 255, 0.38);
-      --blue: #3b82f6;
+      --violet-glow: rgba(124, 92, 255, 0.35);
       --cyan: #38bdf8;
       --green: #22c55e;
       --amber: #f59e0b;
@@ -38,8 +36,8 @@
     body {
       font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background:
-        radial-gradient(circle at 72% 16%, rgba(124, 92, 255, 0.24), transparent 40%),
-        radial-gradient(circle at 18% 82%, rgba(56, 189, 248, 0.12), transparent 42%),
+        radial-gradient(circle at 75% 16%, rgba(124, 92, 255, 0.22), transparent 42%),
+        radial-gradient(circle at 20% 82%, rgba(56, 189, 248, 0.12), transparent 42%),
         linear-gradient(180deg, var(--bg-950) 0%, var(--bg-900) 52%, var(--bg-950) 100%);
       color: var(--text);
       min-height: 100vh;
@@ -63,7 +61,7 @@
       justify-content: space-between;
       gap: 16px;
       padding: 14px 32px;
-      background: rgba(5, 6, 18, 0.84);
+      background: rgba(5, 6, 18, 0.86);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
     }
@@ -75,7 +73,6 @@
       font-weight: 700;
       font-size: 1.08rem;
       cursor: pointer;
-      user-select: none;
     }
 
     .brand-icon {
@@ -88,13 +85,12 @@
       color: #fff;
       font-weight: 800;
       font-size: 0.92rem;
-      box-shadow: 0 0 18px var(--violet-glow);
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 24px;
+      gap: 22px;
     }
 
     .nav-link {
@@ -105,7 +101,6 @@
       font-weight: 500;
       cursor: pointer;
       padding: 6px 2px;
-      transition: color 0.15s ease;
     }
 
     .nav-link:hover,
@@ -123,12 +118,6 @@
       border-radius: 999px;
       cursor: pointer;
       box-shadow: 0 6px 22px var(--violet-glow);
-      transition: transform 0.15s ease, filter 0.15s ease;
-    }
-
-    .open-app-btn:hover {
-      transform: translateY(-1px);
-      filter: brightness(1.08);
     }
 
     .page-view {
@@ -169,7 +158,7 @@
     }
 
     .hero-title {
-      font-size: clamp(2.2rem, 4.3vw, 3.5rem);
+      font-size: clamp(2.1rem, 4.2vw, 3.4rem);
       line-height: 1.1;
       letter-spacing: -0.025em;
       font-weight: 700;
@@ -183,7 +172,7 @@
     .hero-sub {
       color: var(--muted);
       font-size: 1rem;
-      max-width: 530px;
+      max-width: 540px;
       margin-bottom: 24px;
     }
 
@@ -198,8 +187,8 @@
       background: linear-gradient(135deg, var(--violet), #5c3be0);
       color: #fff;
       font-weight: 600;
-      font-size: 0.9rem;
-      padding: 11px 20px;
+      font-size: 0.88rem;
+      padding: 10px 18px;
       border-radius: 9px;
       cursor: pointer;
       box-shadow: 0 6px 20px var(--violet-glow);
@@ -210,64 +199,42 @@
       background: rgba(255, 255, 255, 0.03);
       color: var(--text);
       font-weight: 500;
-      font-size: 0.9rem;
-      padding: 11px 20px;
+      font-size: 0.88rem;
+      padding: 10px 18px;
       border-radius: 9px;
       cursor: pointer;
     }
 
-    /* Hero Preview Card */
     .hero-preview {
       background: var(--card);
       border: 1px solid var(--border-bright);
       border-radius: 16px;
-      padding: 16px;
+      padding: 18px;
       box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
     }
 
-    .preview-bar {
+    .tier-stack-preview {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-bottom: 12px;
-      margin-bottom: 14px;
-      border-bottom: 1px solid var(--border);
-      font-size: 0.82rem;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
     }
 
-    .live-badge {
-      color: #86efac;
-      font-weight: 600;
-    }
-
-    .preview-layout {
-      display: grid;
-      grid-template-columns: 1.35fr 0.85fr;
-      gap: 14px;
-    }
-
-    .preview-panel {
-      background: rgba(6, 9, 24, 0.85);
+    .tier-band {
+      border-radius: 10px;
+      padding: 11px 14px;
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
+      background: rgba(7, 10, 26, 0.82);
     }
 
-    .risk-stat {
-      font-size: 2rem;
-      font-weight: 700;
-      color: #fca5a5;
-      line-height: 1.1;
-      margin-top: 6px;
+    .tier-band strong {
+      display: block;
+      font-size: 0.84rem;
     }
 
-    .mini-doc {
-      padding: 8px 10px;
-      border-radius: 8px;
-      background: rgba(124, 92, 255, 0.11);
-      border: 1px solid rgba(124, 92, 255, 0.24);
+    .tier-band span {
       font-size: 0.78rem;
-      margin-top: 8px;
+      color: var(--muted);
     }
 
     .feature-strip {
@@ -311,10 +278,10 @@
       font-size: 0.92rem;
     }
 
-    /* Workspace Shell */
+    /* App Workspace */
     .workspace {
       display: grid;
-      grid-template-columns: 220px 1fr;
+      grid-template-columns: 225px 1fr;
       min-height: calc(100vh - 61px);
     }
 
@@ -345,9 +312,6 @@
       font-size: 0.88rem;
       font-weight: 500;
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 10px;
     }
 
     .side-item:hover {
@@ -359,7 +323,6 @@
       background: linear-gradient(90deg, rgba(124, 92, 255, 0.28), rgba(124, 92, 255, 0.08));
       border-color: var(--border-bright);
       color: #fff;
-      box-shadow: 0 0 18px rgba(124, 92, 255, 0.18);
     }
 
     .side-card {
@@ -425,25 +388,46 @@
       display: block;
     }
 
-    /* Upload Pane */
-    .upload-drop {
-      border: 1.5px dashed var(--border-bright);
-      border-radius: 16px;
-      padding: 36px 20px;
-      text-align: center;
-      background: radial-gradient(circle at center, rgba(124, 92, 255, 0.2), rgba(10, 14, 36, 0.8));
-      margin-bottom: 20px;
+    /* Three-Tier Horizontal Banded Graph */
+    .graph-grid {
+      display: grid;
+      grid-template-columns: 1.6fr 0.82fr;
+      gap: 18px;
+      margin-bottom: 18px;
     }
 
-    .upload-drop h3 {
-      font-size: 1.08rem;
-      margin-bottom: 6px;
+    .graph-stage {
+      background: rgba(6, 8, 22, 0.94);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
     }
 
-    .upload-drop p {
-      color: var(--muted);
-      font-size: 0.86rem;
-      margin-bottom: 14px;
+    .graph-top-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .search-box {
+      background: var(--card-solid);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 0.84rem;
+      min-width: 190px;
+    }
+
+    svg.layered-svg {
+      width: 100%;
+      height: 410px;
+      display: block;
+      border-radius: 10px;
+      background: #070a1c;
     }
 
     .panel {
@@ -458,87 +442,10 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 10px;
       margin-bottom: 12px;
       font-weight: 600;
       font-size: 0.95rem;
-    }
-
-    .doc-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      background: rgba(7, 10, 26, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      margin-bottom: 8px;
-      font-size: 0.86rem;
-    }
-
-    .ready-label {
-      color: #86efac;
-      font-size: 0.78rem;
-      font-weight: 600;
-    }
-
-    /* Graph & Dashboard Layout */
-    .graph-grid {
-      display: grid;
-      grid-template-columns: 1.55fr 0.85fr;
-      gap: 18px;
-      margin-bottom: 18px;
-    }
-
-    .graph-stage {
-      background: rgba(6, 8, 22, 0.92);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px;
-    }
-
-    .graph-top-controls {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-
-    .search-box {
-      background: var(--card-solid);
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: 8px;
-      padding: 7px 12px;
-      font-size: 0.84rem;
-      min-width: 200px;
-    }
-
-    svg.network-svg {
-      width: 100%;
-      height: 360px;
-      display: block;
-      border-radius: 10px;
-      background:
-        radial-gradient(circle at 50% 50%, rgba(124, 92, 255, 0.16), rgba(6, 8, 22, 0.96));
-    }
-
-    .legend-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      padding-top: 10px;
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-
-    .dot {
-      display: inline-block;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      margin-right: 5px;
     }
 
     .right-stack {
@@ -553,25 +460,56 @@
       color: #fca5a5;
     }
 
-    .insight-item {
+    .detail-box {
       font-size: 0.84rem;
       color: var(--muted);
-      padding: 7px 0;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
     }
 
-    .insight-item:last-child {
-      border-bottom: none;
+    .detail-box strong {
+      color: var(--text);
     }
 
-    .alert-banner {
-      background: rgba(239, 68, 68, 0.12);
-      border: 1px solid rgba(239, 68, 68, 0.35);
-      border-radius: 10px;
+    .upload-drop {
+      border: 1.5px dashed var(--border-bright);
+      border-radius: 16px;
+      padding: 32px 20px;
+      text-align: center;
+      background: radial-gradient(circle at center, rgba(124, 92, 255, 0.18), rgba(10, 14, 36, 0.82));
+      margin-bottom: 20px;
+    }
+
+    .doc-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
       padding: 10px 12px;
-      font-size: 0.83rem;
-      color: #fecaca;
+      border-radius: 10px;
+      background: rgba(7, 10, 26, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      margin-bottom: 8px;
+      font-size: 0.86rem;
     }
+
+    .ready-label {
+      color: #86efac;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .tier-pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      font-weight: 600;
+      margin-right: 6px;
+    }
+
+    .t1 { background: rgba(124, 92, 255, 0.22); color: #c4b5fd; }
+    .t2 { background: rgba(56, 189, 248, 0.2); color: #7dd3fc; }
+    .t3 { background: rgba(34, 197, 94, 0.2); color: #86efac; }
 
     .kpi-row {
       display: grid;
@@ -616,29 +554,6 @@
       font-weight: 500;
     }
 
-    .badge-sev {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 0.74rem;
-      font-weight: 600;
-    }
-
-    .sev-high {
-      background: rgba(239, 68, 68, 0.2);
-      color: #fca5a5;
-    }
-
-    .sev-mid {
-      background: rgba(245, 158, 11, 0.2);
-      color: #fcd34d;
-    }
-
-    .sev-low {
-      background: rgba(34, 197, 94, 0.2);
-      color: #86efac;
-    }
-
     .form-row {
       margin-bottom: 14px;
     }
@@ -662,7 +577,7 @@
     }
 
     .textarea-field {
-      min-height: 82px;
+      min-height: 78px;
       resize: vertical;
     }
 
@@ -679,8 +594,7 @@
     @media (max-width: 980px) {
       .hero-grid,
       .graph-grid,
-      .workspace,
-      .preview-layout {
+      .workspace {
         grid-template-columns: 1fr;
       }
 
@@ -727,260 +641,316 @@
     <button class="open-app-btn" onclick="showPage('app')">Open App →</button>
   </header>
 
-  <!-- PAGE 1: INTRODUCTION -->
+  <!-- INTRO VIEW -->
   <main id="page-intro" class="page-view active">
     <div class="intro-container">
       <section class="hero-grid">
         <div>
-          <div class="pill-tag">Compliance Intelligence · Healthcare</div>
+          <div class="pill-tag">Three-Tier Compliance Architecture · Healthcare</div>
           <h1 class="hero-title">
-            Syndesmic Compliance Intelligence, <span class="accent">Built for Healthcare.</span>
+            Trace Rule Changes Across <span class="accent">Three Compliance Tiers.</span>
           </h1>
           <p class="hero-sub">
-            Map agreements, policies, and regulatory anchors in one graph to spot downstream
-            compliance impacts when requirements or clauses change.
+            Connect federal HIPAA anchors (Tier 1) and state health privacy rules (Tier 2)
+            to internal SOPs and vendor BAAs (Tier 3) so you see what actually gets tugged when a rule shifts.
           </p>
           <div class="hero-btns">
-            <button class="btn-grad" onclick="showPage('app')">Try the Demo →</button>
-            <button class="btn-ghost" onclick="jumpToSection('about')">Learn More ↓</button>
+            <button class="btn-grad" onclick="openTab('graph')">Open Three-Tier Graph →</button>
+            <button class="btn-ghost" onclick="openTab('upload')">Upload Files</button>
           </div>
         </div>
 
         <div class="hero-preview">
-          <div class="preview-bar">
-            <strong>Regulatory Impact Overview</strong>
-            <span class="live-badge">● Analysis Ready</span>
+          <div style="display:flex; justify-content:space-between; font-size:0.82rem; color:var(--muted);">
+            <span>Three-Tier Anchor Stack</span>
+            <span style="color:#86efac; font-weight:600;">● Layered View</span>
           </div>
-          <div class="preview-layout">
-            <div class="preview-panel">
-              <div style="font-size:0.78rem; color:var(--muted);">HIPAA Anchor · 45 CFR Part 164</div>
-              <div class="risk-stat">67%</div>
-              <div style="font-size:0.8rem; color:#fca5a5; margin-bottom:8px;">High Impact</div>
-              <p style="font-size:0.78rem; color:var(--muted);">
-                Connects BAAs, internal policies, SOPs, and vendor contracts around shared rules.
-              </p>
+          <div class="tier-stack-preview">
+            <div class="tier-band" style="border-left: 4px solid #7c5cff;">
+              <strong>Tier 1 · Federal Baseline (HIPAA)</strong>
+              <span>§ 164.502 Uses &amp; Disclosures · § 164.312 Technical Safeguards</span>
             </div>
-            <div class="preview-panel">
-              <div style="font-size:0.78rem; color:var(--muted);">Key Affected Documents</div>
-              <div class="mini-doc">BAA_Agreement.pdf</div>
-              <div class="mini-doc">HIPAA_Policy.docx</div>
-              <div class="mini-doc">Vendor_Contract.pdf</div>
+            <div class="tier-band" style="border-left: 4px solid #38bdf8;">
+              <strong>Tier 2 · State Law Layer (e.g., WA MHMDA)</strong>
+              <span>State health privacy &amp; consent rules bridging to federal sections</span>
+            </div>
+            <div class="tier-band" style="border-left: 4px solid #22c55e;">
+              <strong>Tier 3 · Internal &amp; Vendor Agreements</strong>
+              <span>BAAs, SOPs, AI governance policies, and vendor contracts</span>
             </div>
           </div>
         </div>
       </section>
 
-      <section id="features" class="feature-strip" aria-label="Key Features">
+      <section id="features" class="feature-strip">
         <div class="feature-box">
-          <h3>Graph-Linked Insights</h3>
-          <p>Trace how regulatory or clause shifts ripple across connected agreements.</p>
+          <h3>Tier 1: Federal Bedrock</h3>
+          <p>Anchors reviews to federal HIPAA provisions like § 164.502 and § 164.312.</p>
         </div>
         <div class="feature-box">
-          <h3>HIPAA-Focused Anchors</h3>
-          <p>Center reviews around safeguards and disclosure rules like § 164.312 and § 164.502.</p>
+          <h3>Tier 2: State Law Layer</h3>
+          <p>Models state rules (such as Washington MHMDA) connected to federal anchors.</p>
         </div>
         <div class="feature-box">
-          <h3>Interactive Workspace</h3>
-          <p>Upload files or sample sets, inspect graph nodes, and review flagged documents.</p>
+          <h3>Tier 3: Dynamic Docs</h3>
+          <p>Maps vendor BAAs, SOPs, and internal policies to the tiers they depend on.</p>
         </div>
         <div class="feature-box">
-          <h3>Static Hosting Ready</h3>
-          <p>Runs cleanly on GitHub Pages with sample data or optional session API input.</p>
+          <h3>Stored Files Tab</h3>
+          <p>Upload multiple files per company and browse them anytime in Stored Files.</p>
         </div>
       </section>
 
       <section id="about" class="about-card">
-        <h2>About Syndesmic</h2>
+        <h2>How the Workspace Works</h2>
         <p>
-          Syndesmic helps teams see which policies, business associate agreements (BAAs), and vendor
-          contracts may need review when a rule or clause changes. Switch to <strong>Open App</strong>
-          to test the upload view, impact graph, dashboard, and report summary.
+          Use <strong>Graph View</strong> to inspect nodes arranged cleanly across Tier 1 (Federal),
+          Tier 2 (State), and Tier 3 (Internal / Vendor). Use <strong>Upload</strong> to add multiple
+          files for a company, and open <strong>Stored Files</strong> to inspect everything saved in your browser.
         </p>
       </section>
     </div>
   </main>
 
-  <!-- PAGE 2: APP WORKSPACE -->
+  <!-- WORKSPACE VIEW -->
   <section id="page-app" class="page-view">
     <div class="workspace">
       <aside class="sidebar">
         <div class="side-list">
           <button class="side-item" data-tab="upload" onclick="openTab('upload')">Upload</button>
-          <button class="side-item" data-tab="dashboard" onclick="openTab('dashboard')">Dashboard</button>
+          <button class="side-item" data-tab="stored" onclick="openTab('stored')">Stored Files</button>
           <button class="side-item active" data-tab="graph" onclick="openTab('graph')">Graph View</button>
+          <button class="side-item" data-tab="dashboard" onclick="openTab('dashboard')">Dashboard</button>
           <button class="side-item" data-tab="reports" onclick="openTab('reports')">Reports</button>
           <button class="side-item" data-tab="settings" onclick="openTab('settings')">Settings</button>
         </div>
 
         <div class="side-card">
-          <strong>Built for Healthcare Compliance</strong>
-          Sample data runs locally in the browser; optional API keys stay only in session memory.
+          <strong>Three-Tier Model</strong>
+          Top: Tier 3 Docs · Middle: Tier 2 State · Bottom: Tier 1 Federal HIPAA.
         </div>
       </aside>
 
       <div class="workspace-main">
         <div class="ws-header">
           <div>
-            <h1 id="wsTitle">Regulatory Impact Graph</h1>
-            <p id="wsSubtitle">Explore how regulatory changes affect agreements, policies, and vendors.</p>
+            <h1 id="wsTitle">Three-Tier Compliance Graph</h1>
+            <p id="wsSubtitle">Click any node across the three tiers to trace linked obligations and impacts.</p>
           </div>
+
           <div class="ws-actions">
-            <select id="presetSelect" class="ws-select" onchange="loadPreset(this.value)">
-              <option value="hipaa_core">Preset: HIPAA Core Safeguards</option>
-              <option value="uses_disclosures">Preset: § 164.502 Disclosures</option>
-              <option value="vendor_ai">Preset: External AI / Vendor Clause</option>
+            <select id="scenarioSelect" class="ws-select" onchange="applyScenario(this.value)">
+              <option value="sec164_502">Focus: § 164.502 Uses &amp; Disclosures</option>
+              <option value="sec164_312">Focus: § 164.312 Technical Safeguards</option>
+              <option value="ai_vendor">Focus: AI / Vendor Clause Shift</option>
             </select>
-            <button class="btn-grad" style="padding:8px 14px; font-size:0.84rem;" onclick="runAnalysis()">Run Analysis</button>
+            <button class="btn-grad" type="button" onclick="runAnalysis()">Run Impact Check</button>
           </div>
         </div>
 
-        <!-- UPLOAD TAB -->
+        <!-- TAB: UPLOAD -->
         <div id="tab-upload" class="tab-pane">
           <div class="upload-drop">
-            <h3>Upload Documents</h3>
-            <p>Add agreements, policies, or load sample healthcare files (PDF, DOCX, TXT, JSON).</p>
-            <input type="file" id="fileInput" multiple style="display:none;" onchange="onFileUpload(event)" />
-            <button class="btn-grad" onclick="document.getElementById('fileInput').click()">Browse Files</button>
-            <button class="btn-ghost" onclick="loadSampleFiles()">Load Sample Files</button>
+            <h3>Upload Multiple Files Per Company</h3>
+            <p>Choose a company profile, pick multiple files at once, and assign their tier.</p>
+
+            <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
+              <select id="companySelect" class="ws-select" onchange="renderStoredFiles()">
+                <option value="Meridian Health & Telecare">Meridian Health &amp; Telecare</option>
+                <option value="Cascade Clinic Group">Cascade Clinic Group</option>
+                <option value="Northwind Health Systems">Northwind Health Systems</option>
+              </select>
+
+              <select id="uploadTierSelect" class="ws-select">
+                <option value="Tier 3 (Internal/Vendor)">Tier 3 (Internal/Vendor)</option>
+                <option value="Tier 2 (State Law)">Tier 2 (State Law)</option>
+                <option value="Tier 1 (Federal HIPAA)">Tier 1 (Federal HIPAA)</option>
+              </select>
+
+              <input
+                id="newCompanyInput"
+                class="search-box"
+                type="text"
+                placeholder="New company name..."
+              />
+              <button class="btn-ghost" type="button" onclick="addCompany()">+ Add Company</button>
+            </div>
+
+            <input
+              type="file"
+              id="multiFileInput"
+              multiple
+              accept=".txt,.json,.md,.csv,.pdf,.docx"
+              style="display:none;"
+              onchange="handleMultiUpload(event)"
+            />
+            <button class="btn-grad" type="button" onclick="triggerFileDialog()">Select Multiple Files</button>
+            <button class="btn-ghost" type="button" onclick="loadStarterSet()">Load Sample MHT Set</button>
+            <button class="btn-ghost" type="button" onclick="openTab('stored')">View Stored Files →</button>
           </div>
 
           <div class="panel">
             <div class="panel-head">
-              <span>Uploaded Files (<span id="fileCount">3</span>)</span>
-              <button class="btn-ghost" style="padding:5px 10px; font-size:0.78rem;" onclick="openTab('graph')">Open Graph View →</button>
+              <span>Last Upload Batch</span>
+              <span id="lastUploadSummary" style="color:var(--muted); font-size:0.82rem;">Ready for selection</span>
             </div>
-            <div id="fileRows"></div>
+            <div id="recentBatchList" class="detail-box">
+              Select multiple files above to add them to the chosen company's stored files.
+            </div>
           </div>
         </div>
 
-        <!-- DASHBOARD TAB -->
-        <div id="tab-dashboard" class="tab-pane">
-          <div class="kpi-row">
-            <div class="kpi-box">
-              <span>Overall Impact Score</span>
-              <strong id="dashScore" style="color:#fca5a5;">72%</strong>
-            </div>
-            <div class="kpi-box">
-              <span>Primary Anchor</span>
-              <strong id="dashAnchor" style="color:var(--violet-bright);">HIPAA § 164.312</strong>
-            </div>
-            <div class="kpi-box">
-              <span>Related Documents</span>
-              <strong id="dashCount">3</strong>
-            </div>
-          </div>
-
+        <!-- TAB: STORED FILES -->
+        <div id="tab-stored" class="tab-pane">
           <div class="panel">
-            <div class="panel-head"><span>Related Documents</span></div>
-            <table>
-              <thead>
-                <tr>
-                  <th>Document</th>
-                  <th>Impact Score</th>
-                  <th>Status</th>
-                  <th>Review Note</th>
-                </tr>
-              </thead>
-              <tbody id="relatedDocsBody"></tbody>
-            </table>
+            <div class="panel-head">
+              <span>
+                Stored Files for <strong id="storedCompanyHeading">Meridian Health &amp; Telecare</strong>
+                (<span id="storedCount">0</span>)
+              </span>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <select id="storedCompanyFilter" class="ws-select" onchange="syncCompanyFromStored(this.value)">
+                  <option value="Meridian Health & Telecare">Meridian Health &amp; Telecare</option>
+                  <option value="Cascade Clinic Group">Cascade Clinic Group</option>
+                  <option value="Northwind Health Systems">Northwind Health Systems</option>
+                </select>
+                <button class="btn-ghost" style="padding:6px 12px; font-size:0.8rem;" type="button" onclick="openTab('upload')">+ Upload More</button>
+                <button class="btn-ghost" style="padding:6px 12px; font-size:0.8rem;" type="button" onclick="clearStoredCompany()">Clear Company</button>
+              </div>
+            </div>
+
+            <input
+              id="storedSearchInput"
+              class="search-box"
+              style="width:100%; margin-bottom:14px;"
+              type="text"
+              placeholder="Filter stored files by name or tier..."
+              oninput="renderStoredFiles()"
+            />
+
+            <div id="storedFilesContainer"></div>
           </div>
         </div>
 
-        <!-- GRAPH VIEW TAB -->
+        <!-- TAB: GRAPH VIEW (CLEAN 3 HORIZONTAL TIER LANES) -->
         <div id="tab-graph" class="tab-pane active">
           <div class="graph-grid">
             <div class="graph-stage">
               <div class="graph-top-controls">
                 <input
-                  id="nodeSearch"
+                  id="graphSearch"
                   class="search-box"
                   type="text"
-                  placeholder="Search nodes..."
-                  oninput="renderGraph()"
+                  placeholder="Filter tier nodes..."
+                  oninput="renderLayeredGraph()"
                 />
-                <span style="font-size:0.78rem; color:var(--muted); align-self:center;">Click any node to inspect</span>
+                <span style="font-size:0.78rem; color:var(--muted);">
+                  Top: Tier 3 Docs · Middle: Tier 2 State · Bottom: Tier 1 Federal
+                </span>
               </div>
 
-              <svg id="graphSvg" class="network-svg" viewBox="0 0 640 360" role="img" aria-label="Regulatory impact node graph"></svg>
-
-              <div class="legend-row">
-                <span><i class="dot" style="background:#7c5cff;"></i>Regulation</span>
-                <span><i class="dot" style="background:#38bdf8;"></i>Agreement</span>
-                <span><i class="dot" style="background:#22c55e;"></i>Policy</span>
-                <span><i class="dot" style="background:#f59e0b;"></i>Vendor / SOP</span>
-              </div>
+              <svg id="layeredSvg" class="layered-svg" viewBox="0 0 680 410" role="img" aria-label="Three-tier compliance graph"></svg>
             </div>
 
             <div class="right-stack">
               <div class="panel" style="margin-bottom:0;">
-                <div class="panel-head"><span>Compliance Impact</span></div>
-                <div id="graphScore" class="score-num">72%</div>
-                <p style="font-size:0.82rem; color:var(--muted); margin-top:4px;">
-                  Impact score across linked policies and agreements.
+                <div class="panel-head"><span>Impact Score</span></div>
+                <div id="graphImpactScore" class="score-num">78%</div>
+                <p id="graphImpactCaption" style="font-size:0.82rem; color:var(--muted); margin-top:4px;">
+                  Cascading dependencies from § 164.502 into state and internal/vendor layers.
                 </p>
               </div>
 
               <div class="panel" style="margin-bottom:0;">
-                <div class="panel-head"><span>Selected Node / Key Insights</span></div>
-                <div id="nodeDetailBox">
-                  <div class="insight-item"><strong>HIPAA (45 CFR Part 164):</strong> Central regulatory anchor connecting agreements and policies.</div>
-                  <div class="insight-item"><strong>BAA &amp; Policy Links:</strong> Review safeguard and data-handling clauses when rules change.</div>
+                <div class="panel-head"><span>Selected Node</span></div>
+                <div id="selectedNodeInfo" class="detail-box">
+                  <strong>§ 164.502 (Tier 1 · Federal HIPAA)</strong>
+                  <p style="margin-top:6px;">
+                    Governs uses and disclosures of PHI. Click any box in Tier 1, Tier 2, or Tier 3 to inspect its links.
+                  </p>
                 </div>
               </div>
 
               <div class="panel" style="margin-bottom:0;">
-                <div class="panel-head"><span>Critical Alerts</span></div>
-                <div id="alertBox" class="alert-banner">
-                  Possible BAA &amp; policy alignment check needed when anchor rules update.
+                <div class="panel-head"><span>Clause Change Test</span></div>
+                <div class="form-row" style="margin-bottom:10px;">
+                  <textarea
+                    id="clauseOverrideInput"
+                    class="textarea-field"
+                    placeholder="Type a simulated rule or contract clause change (optional)..."
+                  ></textarea>
                 </div>
+                <button class="btn-grad" style="width:100%;" type="button" onclick="runAnalysis()">
+                  Trace Impact &amp; Open Report
+                </button>
               </div>
             </div>
           </div>
+        </div>
+
+        <!-- TAB: DASHBOARD -->
+        <div id="tab-dashboard" class="tab-pane">
+          <div class="kpi-row">
+            <div class="kpi-box">
+              <span>Active Anchor</span>
+              <strong id="dashAnchor" style="color:var(--violet-bright);">§ 164.502</strong>
+            </div>
+            <div class="kpi-box">
+              <span>Impact Score</span>
+              <strong id="dashScore" style="color:#fca5a5;">78%</strong>
+            </div>
+            <div class="kpi-box">
+              <span>Mapped Nodes</span>
+              <strong id="dashNodeCount">9</strong>
+            </div>
+          </div>
 
           <div class="panel">
-            <div class="panel-head"><span>Clause Change &amp; Next Steps</span></div>
-            <div class="form-row">
-              <label for="clauseChangeInput">Optional Clause / Policy Update Note</label>
-              <textarea
-                id="clauseChangeInput"
-                class="textarea-field"
-                placeholder="Example: Updated Section 5.1 to restrict sending PHI to external model endpoints..."
-              ></textarea>
-            </div>
-            <button class="btn-grad" onclick="runAnalysis()">Generate Impact Report</button>
+            <div class="panel-head"><span>Connected Tier Links</span></div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Source</th>
+                  <th>Target</th>
+                  <th>Tier Path</th>
+                  <th>Relationship</th>
+                </tr>
+              </thead>
+              <tbody id="linksTableBody"></tbody>
+            </table>
           </div>
         </div>
 
-        <!-- REPORTS TAB -->
+        <!-- TAB: REPORTS -->
         <div id="tab-reports" class="tab-pane">
           <div class="panel">
-            <div class="panel-head"><span>Compliance Impact Report</span></div>
-            <div id="reportBody" style="color:var(--muted); font-size:0.9rem;"></div>
+            <div class="panel-head"><span>Three-Tier Impact Report</span></div>
+            <div id="reportContainer" class="detail-box"></div>
           </div>
         </div>
 
-        <!-- SETTINGS TAB -->
+        <!-- TAB: SETTINGS -->
         <div id="tab-settings" class="tab-pane">
           <div class="panel">
-            <div class="panel-head"><span>Session API Settings (Optional)</span></div>
+            <div class="panel-head"><span>Optional Session API Settings</span></div>
             <div class="form-row">
-              <label for="apiEndpoint">OpenAI-Compatible Endpoint</label>
-              <input id="apiEndpoint" class="input-field" type="text" value="https://api.groq.com/openai/v1/chat/completions" />
+              <label for="apiEndpointInput">OpenAI-Compatible Endpoint</label>
+              <input id="apiEndpointInput" class="input-field" type="text" value="https://api.groq.com/openai/v1/chat/completions" />
             </div>
             <div class="form-row">
-              <label for="apiModel">Model Name</label>
-              <input id="apiModel" class="input-field" type="text" value="openai/gpt-oss-120b" />
+              <label for="apiModelInput">Model Name</label>
+              <input id="apiModelInput" class="input-field" type="text" value="openai/gpt-oss-120b" />
             </div>
             <div class="form-row">
-              <label for="sessionApiKey">Session API Key (kept only in memory for this browser tab)</label>
-              <input id="sessionApiKey" class="input-field" type="password" placeholder="Optional — leave empty to use local simulation" />
+              <label for="sessionKeyInput">Session API Key (memory only — never saved to code or disk)</label>
+              <input id="sessionKeyInput" class="input-field" type="password" placeholder="Optional — leave blank to use local simulation" />
             </div>
             <div style="display:flex; gap:10px; flex-wrap:wrap;">
-              <button class="btn-grad" onclick="saveSessionKey()">Save for Session</button>
-              <button class="btn-ghost" onclick="clearSessionKey()">Clear Key</button>
+              <button class="btn-grad" type="button" onclick="saveSessionKey()">Save for Session</button>
+              <button class="btn-ghost" type="button" onclick="clearSessionKey()">Clear Key</button>
             </div>
             <div id="sessionKeyStatus" class="status-note">
-              No session key saved. Using local browser simulation.
+              No session key set. Using deterministic local three-tier simulation.
             </div>
           </div>
         </div>
@@ -989,112 +959,145 @@
   </section>
 
   <script>
-    const PRESETS = {
-      hipaa_core: {
-        score: "72%",
-        anchor: "HIPAA § 164.312",
-        alert: "Possible BAA alignment check needed when technical safeguard rules change.",
+    const STORAGE_KEY = "syndesmic_three_tier_files_v1";
+
+    // Three horizontal lanes:
+    // y = 62  -> Tier 3: Internal & Vendor Agreements (Top)
+    // y = 192 -> Tier 2: State Health Law Layer (Middle)
+    // y = 322 -> Tier 1: Federal HIPAA Base Layer (Bottom)
+    const SCENARIOS = {
+      sec164_502: {
+        anchor: "§ 164.502",
+        score: "78%",
+        caption: "§ 164.502 shifts cascade into state consent/privacy rules and internal/vendor agreements.",
         summary:
-          "Changes tied to HIPAA technical safeguards connect across your BAA, internal privacy/security policy, and vendor contract.",
+          "Changing § 164.502 (Uses & Disclosures) affects state privacy consent alignment (Tier 2) and flags customer BAAs, AI governance, and disclosure SOPs (Tier 3).",
         nodes: [
-          { id: "hipaa", label: "HIPAA", sub: "45 CFR Part 164", x: 320, y: 180, r: 34, color: "#7c5cff", desc: "Federal regulatory anchor linked to agreements, policies, and state rules." },
-          { id: "baa", label: "BAA", sub: "Agreement", x: 320, y: 74, r: 24, color: "#38bdf8", desc: "Business Associate Agreement covering safeguard and breach obligations." },
-          { id: "policy", label: "Privacy Policy", sub: "Policy", x: 472, y: 122, r: 24, color: "#22c55e", desc: "Internal privacy policy governing access and handling rules." },
-          { id: "state", label: "State Law", sub: "WA / State", x: 446, y: 274, r: 24, color: "#3b82f6", desc: "State-level health privacy requirements mapped alongside federal rules." },
-          { id: "sop", label: "SOP", sub: "Clinical", x: 194, y: 274, r: 24, color: "#f59e0b", desc: "Standard operating procedure for day-to-day clinical workflows." },
-          { id: "vendor", label: "Vendor", sub: "TechCo", x: 168, y: 122, r: 24, color: "#f59e0b", desc: "Third-party vendor contract subject to downstream compliance terms." }
+          // Tier 3 (Top)
+          { id: "baa", tier: 3, label: "Customer BAA", sub: "01_MHT_BAA", x: 145, y: 62, w: 148, h: 44, fill: "#132a24", stroke: "#22c55e", desc: "Vendor BAA governing permitted PHI uses and downstream disclosures." },
+          { id: "ai_pol", tier: 3, label: "AI Governance", sub: "05_MHT_AI_POL", x: 340, y: 62, w: 148, h: 44, fill: "#132a24", stroke: "#22c55e", desc: "Internal AI policy covering external model prompts and data retention." },
+          { id: "sop_phi", tier: 3, label: "PHI Handling SOP", sub: "02_MHT_SOP", x: 535, y: 62, w: 148, h: 44, fill: "#132a24", stroke: "#22c55e", desc: "Staff workflow for handling and releasing patient records." },
+
+          // Tier 2 (Middle)
+          { id: "mhmda_consent", tier: 2, label: "WA MHMDA Consent", sub: "RCW 19.373.030", x: 235, y: 192, w: 168, h: 44, fill: "#10253b", stroke: "#38bdf8", desc: "State consumer health consent and sharing rules bridging to HIPAA." },
+          { id: "mhmda_policy", tier: 2, label: "State Privacy Rule", sub: "RCW 19.373.020", x: 455, y: 192, w: 168, h: 44, fill: "#10253b", stroke: "#38bdf8", desc: "State privacy disclosure obligations evaluated alongside federal rules." },
+
+          // Tier 1 (Bottom)
+          { id: "hipaa_502", tier: 1, label: "§ 164.502", sub: "Uses & Disclosures", x: 245, y: 322, w: 175, h: 46, fill: "#231946", stroke: "#7c5cff", desc: "Federal HIPAA baseline governing permissible uses and disclosures of PHI." },
+          { id: "hipaa_504", tier: 1, label: "§ 164.504", sub: "BAA Requirements", x: 465, y: 322, w: 175, h: 46, fill: "#231946", stroke: "#7c5cff", desc: "Federal baseline for required Business Associate Agreement terms." }
         ],
         edges: [
-          ["hipaa", "baa"],
-          ["hipaa", "policy"],
-          ["hipaa", "state"],
-          ["hipaa", "sop"],
-          ["hipaa", "vendor"]
-        ],
-        docs: [
-          { name: "BAA_Agreement.pdf", score: "92%", sev: "High Risk", cls: "sev-high", note: "Verify safeguard and breach-notification alignment." },
-          { name: "HIPAA_Policy.docx", score: "76%", sev: "Review", cls: "sev-mid", note: "Check internal access and policy wording." },
-          { name: "Vendor_Contract.pdf", score: "45%", sev: "Stable", cls: "sev-low", note: "Review downstream flow-down terms if needed." }
+          { from: "baa", to: "mhmda_consent", rel: "Aligns consent & use limits" },
+          { from: "baa", to: "hipaa_504", rel: "Requires BAA provisions" },
+          { from: "ai_pol", to: "mhmda_consent", rel: "Checks external data consent" },
+          { from: "ai_pol", to: "hipaa_502", rel: "Permissible disclosure check" },
+          { from: "sop_phi", to: "mhmda_policy", rel: "State disclosure alignment" },
+          { from: "sop_phi", to: "hipaa_502", rel: "Routine handling rule" },
+          { from: "mhmda_consent", to: "hipaa_502", rel: "Bridges state to federal" },
+          { from: "mhmda_policy", to: "hipaa_502", rel: "Bridges state to federal" }
         ]
       },
-      uses_disclosures: {
-        score: "66%",
-        anchor: "HIPAA § 164.502",
-        alert: "Verify minimum-necessary and permitted use clauses across customer and subprocessor agreements.",
+      sec164_312: {
+        anchor: "§ 164.312",
+        score: "74%",
+        caption: "§ 164.312 technical safeguards connect to state data security and tablet/security controls.",
         summary:
-          "Updates under § 164.502 affect permissible uses and disclosures across customer BAAs, SOPs, and subcontractor terms.",
+          "Changing § 164.312 (Technical Safeguards) impacts encryption, access control, and audit logging across state security rules (Tier 2) and security/MDM policies (Tier 3).",
         nodes: [
-          { id: "hipaa", label: "§ 164.502", sub: "Uses & Disclosures", x: 320, y: 180, r: 34, color: "#7c5cff", desc: "HIPAA rule governing permissible uses, disclosures, and minimum necessary." },
-          { id: "baa", label: "Customer BAA", sub: "Agreement", x: 320, y: 74, r: 24, color: "#38bdf8", desc: "Customer agreement defining permitted operational uses." },
-          { id: "policy", label: "Data Policy", sub: "Policy", x: 472, y: 122, r: 24, color: "#22c55e", desc: "Policy governing data sharing and de-identification steps." },
-          { id: "state", label: "State Privacy", sub: "State Layer", x: 446, y: 274, r: 24, color: "#3b82f6", desc: "State rules evaluated alongside federal disclosure limits." },
-          { id: "sop", label: "PHI SOP", sub: "Workflow", x: 194, y: 274, r: 24, color: "#f59e0b", desc: "Operational procedure for routine disclosures." },
-          { id: "vendor", label: "Subcontractor", sub: "Vendor", x: 168, y: 122, r: 24, color: "#f59e0b", desc: "Subprocessor contract requiring matching use restrictions." }
+          { id: "sec_pol", tier: 3, label: "Security Policy", sub: "03_MHT_SEC", x: 145, y: 62, w: 148, h: 44, fill: "#132a24", stroke: "#22c55e", desc: "Internal security policy governing access, MFA, and encryption." },
+          { id: "mdm_pol", tier: 3, label: "Tablet MDM Policy", sub: "08_MHT_MDM", x: 340, y: 62, w: 148, h: 44, fill: "#132a24", stroke: "#22c55e", desc: "Mobile device controls including screen lock, wipe, and offline cache." },
+          { id: "cloud_baa", tier: 3, label: "Cloud Sub-BAA", sub: "04_MHT_CLOUD", x: 535, y: 62, w: 148, h: 44, fill: "#132a24", stroke: "#22c55e", desc: "Cloud hosting and subprocessor security obligations." },
+
+          { id: "state_sec", tier: 2, label: "State Data Security", sub: "RCW 19.373.050", x: 245, y: 192, w: 175, h: 44, fill: "#10253b", stroke: "#38bdf8", desc: "State safeguard requirements connected to HIPAA technical rules." },
+          { id: "state_auth", tier: 2, label: "State Access Rule", sub: "RCW 19.373.050", x: 465, y: 192, w: 175, h: 44, fill: "#10253b", stroke: "#38bdf8", desc: "State access restriction rules mapped to federal baseline." },
+
+          { id: "hipaa_312", tier: 1, label: "§ 164.312", sub: "Technical Safeguards", x: 340, y: 322, w: 200, h: 46, fill: "#231946", stroke: "#7c5cff", desc: "Federal HIPAA technical safeguards anchor (access, audit, integrity, transmission)." }
         ],
         edges: [
-          ["hipaa", "baa"],
-          ["hipaa", "policy"],
-          ["hipaa", "state"],
-          ["hipaa", "sop"],
-          ["hipaa", "vendor"]
-        ],
-        docs: [
-          { name: "01_MHT_Customer_BAA.pdf", score: "84%", sev: "High Risk", cls: "sev-high", note: "Check permitted use and disclosure restrictions." },
-          { name: "02_MHT_PHI_Handling_SOP.pdf", score: "68%", sev: "Review", cls: "sev-mid", note: "Confirm routine workflow follows minimum necessary." },
-          { name: "04_MHT_Cloud_Subcontractor.pdf", score: "54%", sev: "Review", cls: "sev-mid", note: "Check downstream subprocessor obligations." }
+          { from: "sec_pol", to: "state_sec", rel: "Security control alignment" },
+          { from: "sec_pol", to: "hipaa_312", rel: "Implements safeguards" },
+          { from: "mdm_pol", to: "state_auth", rel: "Device access check" },
+          { from: "mdm_pol", to: "hipaa_312", rel: "Device & session controls" },
+          { from: "cloud_baa", to: "state_sec", rel: "Hosted safeguard parity" },
+          { from: "cloud_baa", to: "hipaa_312", rel: "Transmission & storage" },
+          { from: "state_sec", to: "hipaa_312", rel: "Bridges state to federal" },
+          { from: "state_auth", to: "hipaa_312", rel: "Bridges state to federal" }
         ]
       },
-      vendor_ai: {
-        score: "79%",
+      ai_vendor: {
         anchor: "§ 164.502 + § 164.312",
-        alert: "External AI or model clause changes require checking both disclosure limits and technical safeguards.",
+        score: "83%",
+        caption: "AI and vendor clause updates touch both disclosure and technical safeguard anchors.",
         summary:
-          "Modifying an AI governance or external model clause links directly to AI policy, BAAs, and cloud/vendor agreements.",
+          "Updating AI/vendor clauses requires checking state health data rules (Tier 2) and federal § 164.502 / § 164.312 baselines (Tier 1) across AI policy and vendor BAAs (Tier 3).",
         nodes: [
-          { id: "hipaa", label: "AI + HIPAA", sub: "Anchor Set", x: 320, y: 180, r: 34, color: "#7c5cff", desc: "Combined view across § 164.502 disclosures and § 164.312 safeguards." },
-          { id: "baa", label: "Customer BAA", sub: "Agreement", x: 320, y: 74, r: 24, color: "#38bdf8", desc: "Customer agreement governing external processing permissions." },
-          { id: "policy", label: "AI Governance", sub: "Policy", x: 472, y: 122, r: 24, color: "#22c55e", desc: "Internal AI policy covering external LLM/API usage." },
-          { id: "state", label: "State Law", sub: "State Layer", x: 446, y: 274, r: 24, color: "#3b82f6", desc: "State privacy rules on data sharing and notice." },
-          { id: "sop", label: "Review SOP", sub: "Workflow", x: 194, y: 274, r: 24, color: "#f59e0b", desc: "Checklist before enabling external tools on sensitive records." },
-          { id: "vendor", label: "Cloud Vendor", sub: "Vendor", x: 168, y: 122, r: 24, color: "#f59e0b", desc: "Vendor contract covering data retention and security controls." }
+          { id: "ai_gov", tier: 3, label: "AI Governance", sub: "05_MHT_AI_POL", x: 145, y: 62, w: 148, h: 44, fill: "#132a24", stroke: "#22c55e", desc: "Policy governing external AI endpoints and prompt hygiene." },
+          { id: "scribe_baa", tier: 3, label: "ScribeHealth BAA", sub: "01_MHT_BAA", x: 340, y: 62, w: 148, h: 44, fill: "#132a24", stroke: "#22c55e", desc: "Vendor BAA covering ambient/AI processing and retention." },
+          { id: "vendor_sop", tier: 3, label: "Vendor Review SOP", sub: "19_MHT_VENDOR", x: 535, y: 62, w: 148, h: 44, fill: "#132a24", stroke: "#22c55e", desc: "Due diligence workflow for approving third-party vendors." },
+
+          { id: "mhmda_tier2", tier: 2, label: "WA MHMDA Rules", sub: "RCW 19.373", x: 340, y: 192, w: 190, h: 44, fill: "#10253b", stroke: "#38bdf8", desc: "State health privacy consent and security obligations." },
+
+          { id: "fed_502", tier: 1, label: "§ 164.502", sub: "Uses & Disclosures", x: 235, y: 322, w: 170, h: 46, fill: "#231946", stroke: "#7c5cff", desc: "Federal disclosure and minimum-necessary anchor." },
+          { id: "fed_312", tier: 1, label: "§ 164.312", sub: "Technical Safeguards", x: 455, y: 322, w: 170, h: 46, fill: "#231946", stroke: "#7c5cff", desc: "Federal technical security anchor." }
         ],
         edges: [
-          ["hipaa", "baa"],
-          ["hipaa", "policy"],
-          ["hipaa", "state"],
-          ["hipaa", "sop"],
-          ["hipaa", "vendor"]
-        ],
-        docs: [
-          { name: "05_MHT_AI_Governance_Policy.pdf", score: "89%", sev: "High Risk", cls: "sev-high", note: "Primary policy where AI/LLM clause change originates." },
-          { name: "01_MHT_Customer_BAA.pdf", score: "78%", sev: "High Risk", cls: "sev-high", note: "Verify whether customer agreement permits external AI tools." },
-          { name: "04_MHT_Cloud_Subcontractor.pdf", score: "71%", sev: "Review", cls: "sev-mid", note: "Confirm zero-retention and safeguard terms." }
+          { from: "ai_gov", to: "mhmda_tier2", rel: "State health data check" },
+          { from: "ai_gov", to: "fed_502", rel: "External disclosure rule" },
+          { from: "scribe_baa", to: "mhmda_tier2", rel: "State privacy alignment" },
+          { from: "scribe_baa", to: "fed_502", rel: "Permitted BA use" },
+          { from: "scribe_baa", to: "fed_312", rel: "Safeguard obligations" },
+          { from: "vendor_sop", to: "fed_312", rel: "Pre-onboarding checks" },
+          { from: "mhmda_tier2", to: "fed_502", rel: "Bridges state to federal" },
+          { from: "mhmda_tier2", to: "fed_312", rel: "Bridges state to federal" }
         ]
       }
     };
 
-    const TAB_HEADERS = {
-      upload: { title: "Upload Documents", sub: "Add agreements, policies, and regulatory files to begin analysis." },
-      dashboard: { title: "Compliance Dashboard", sub: "Overview of impact score, active anchor, and related documents." },
-      graph: { title: "Regulatory Impact Graph", sub: "Explore how regulatory changes affect your agreements, policies, and vendors." },
-      reports: { title: "Compliance Impact Reports", sub: "Summary of affected clauses, connected files, and next steps." },
-      settings: { title: "Session Settings", sub: "Optional session API configuration kept only in browser memory." }
+    const TAB_META = {
+      upload: { title: "Upload Documents", sub: "Select multiple files at once for a company and store them in the browser." },
+      stored: { title: "Stored Files", sub: "Browse, filter, or remove files saved per company." },
+      graph: { title: "Three-Tier Compliance Graph", sub: "Top: Tier 3 Internal/Vendor · Middle: Tier 2 State Law · Bottom: Tier 1 Federal HIPAA." },
+      dashboard: { title: "Compliance Dashboard", sub: "Review active anchor, impact score, and cross-tier links." },
+      reports: { title: "Compliance Impact Reports", sub: "Summary of impacted tiers, links, and simulated clause notes." },
+      settings: { title: "Session Settings", sub: "Optional session API key kept in memory only." }
     };
 
-    let files = [
-      { name: "BAA_Agreement.pdf", size: "842 KB", status: "Ready" },
-      { name: "HIPAA_Policy.docx", size: "1.2 MB", status: "Ready" },
-      { name: "Vendor_Contract.pdf", size: "937 KB", status: "Ready" }
-    ];
-
     let sessionKeyMemory = "";
+    let lastBatch = [];
 
-    function showPage(pageName) {
+    function loadFileStore() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {
+        console.warn("Unable to read stored files:", e);
+      }
+      return {
+        "Meridian Health & Telecare": [
+          { name: "01_MHT_Customer_BAA_ScribeHealth.txt", tier: "Tier 3 (Internal/Vendor)", size: "1 KB" },
+          { name: "02_MHT_Telehealth_Intake_SOP_042.txt", tier: "Tier 3 (Internal/Vendor)", size: "1 KB" },
+          { name: "05_MHT_AI_Governance_Policy_AIG_202.txt", tier: "Tier 3 (Internal/Vendor)", size: "1 KB" },
+          { name: "WA_MHMDA_RCW_19_373.txt", tier: "Tier 2 (State Law)", size: "4 KB" },
+          { name: "HIPAA_45_CFR_Part_164.txt", tier: "Tier 1 (Federal HIPAA)", size: "12 KB" }
+        ]
+      };
+    }
+
+    function saveFileStore(data) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      } catch (e) {
+        console.warn("Unable to save stored files:", e);
+      }
+    }
+
+    let fileStore = loadFileStore();
+
+    function showPage(page) {
       document.querySelectorAll(".page-view").forEach((el) => el.classList.remove("active"));
-      document.getElementById(`page-${pageName}`).classList.add("active");
-
+      document.getElementById(`page-${page}`).classList.add("active");
       document.querySelectorAll(".nav-link[data-page]").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.page === pageName);
+        btn.classList.toggle("active", btn.dataset.page === page);
       });
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -1102,8 +1105,8 @@
     function jumpToSection(id) {
       showPage("intro");
       setTimeout(() => {
-        const target = document.getElementById(id);
-        if (target) target.scrollIntoView({ behavior: "smooth" });
+        const el = document.getElementById(id);
+        if (el) el.scrollIntoView({ behavior: "smooth" });
       }, 60);
     }
 
@@ -1111,210 +1114,376 @@
       showPage("app");
       document.querySelectorAll(".tab-pane").forEach((pane) => pane.classList.remove("active"));
       document.getElementById(`tab-${tabName}`).classList.add("active");
-
       document.querySelectorAll(".side-item").forEach((btn) => {
         btn.classList.toggle("active", btn.dataset.tab === tabName);
       });
 
-      const meta = TAB_HEADERS[tabName];
+      const meta = TAB_META[tabName];
       document.getElementById("wsTitle").textContent = meta.title;
       document.getElementById("wsSubtitle").textContent = meta.sub;
+
+      if (tabName === "stored") {
+        const currentCompany = getSelectedCompany();
+        const filterSel = document.getElementById("storedCompanyFilter");
+        if (filterSel && Array.from(filterSel.options).some((o) => o.value === currentCompany)) {
+          filterSel.value = currentCompany;
+        }
+        renderStoredFiles();
+      }
     }
 
-    function renderFileList() {
-      document.getElementById("fileCount").textContent = String(files.length);
-      document.getElementById("fileRows").innerHTML = files
-        .map(
-          (f) => `
-          <div class="doc-item">
-            <span><strong>${escapeHtml(f.name)}</strong> <span style="color:var(--muted);">(${escapeHtml(f.size)})</span></span>
-            <span class="ready-label">✓ ${escapeHtml(f.status)}</span>
-          </div>`
-        )
-        .join("");
+    function getSelectedCompany() {
+      const typed = document.getElementById("newCompanyInput")?.value.trim();
+      const sel = document.getElementById("companySelect");
+      return typed || (sel ? sel.value : "Meridian Health & Telecare");
     }
 
-    function onFileUpload(event) {
+    function addCompany() {
+      const input = document.getElementById("newCompanyInput");
+      const name = input.value.trim();
+      if (!name) return;
+
+      for (const selId of ["companySelect", "storedCompanyFilter"]) {
+        const sel = document.getElementById(selId);
+        if (sel && !Array.from(sel.options).some((o) => o.value === name)) {
+          const opt = document.createElement("option");
+          opt.value = name;
+          opt.textContent = name;
+          sel.appendChild(opt);
+        }
+        if (sel) sel.value = name;
+      }
+
+      if (!fileStore[name]) {
+        fileStore[name] = [];
+        saveFileStore(fileStore);
+      }
+
+      input.value = "";
+      renderStoredFiles();
+    }
+
+    function syncCompanyFromStored(companyName) {
+      const sel = document.getElementById("companySelect");
+      if (sel && Array.from(sel.options).some((o) => o.value === companyName)) {
+        sel.value = companyName;
+      }
+      renderStoredFiles();
+    }
+
+    function triggerFileDialog() {
+      const input = document.getElementById("multiFileInput");
+      input.value = "";
+      input.click();
+    }
+
+    function handleMultiUpload(event) {
       const picked = Array.from(event.target.files || []);
       if (!picked.length) return;
-      files = picked.map((f) => ({
-        name: f.name,
-        size: `${Math.max(1, Math.round(f.size / 1024))} KB`,
-        status: "Ready"
-      }));
-      renderFileList();
-    }
 
-    function loadSampleFiles() {
-      files = [
-        { name: "01_MHT_Customer_BAA.pdf", size: "618 KB", status: "Ready" },
-        { name: "02_MHT_PHI_Handling_SOP.pdf", size: "490 KB", status: "Ready" },
-        { name: "05_MHT_AI_Governance_Policy.pdf", size: "530 KB", status: "Ready" }
-      ];
-      renderFileList();
-    }
+      const company = getSelectedCompany();
+      const tier = document.getElementById("uploadTierSelect").value;
+      if (!fileStore[company]) fileStore[company] = [];
 
-    function loadPreset(presetKey) {
-      const p = PRESETS[presetKey] || PRESETS.hipaa_core;
+      lastBatch = [];
+      for (const file of picked) {
+        const record = {
+          name: file.name,
+          tier,
+          size: `${Math.max(1, Math.round(file.size / 1024))} KB`
+        };
+        const idx = fileStore[company].findIndex((item) => item.name === file.name);
+        if (idx >= 0) {
+          fileStore[company][idx] = record;
+        } else {
+          fileStore[company].push(record);
+        }
+        lastBatch.push(record);
+      }
 
-      document.getElementById("dashScore").textContent = p.score;
-      document.getElementById("dashAnchor").textContent = p.anchor;
-      document.getElementById("dashCount").textContent = String(p.docs.length);
-      document.getElementById("graphScore").textContent = p.score;
-      document.getElementById("alertBox").textContent = p.alert;
-
-      document.getElementById("relatedDocsBody").innerHTML = p.docs
-        .map(
-          (d) => `
-          <tr>
-            <td>${escapeHtml(d.name)}</td>
-            <td>${escapeHtml(d.score)}</td>
-            <td><span class="badge-sev ${d.cls}">${escapeHtml(d.sev)}</span></td>
-            <td style="color:var(--muted);">${escapeHtml(d.note)}</td>
-          </tr>`
-        )
+      saveFileStore(fileStore);
+      document.getElementById("lastUploadSummary").textContent =
+        `Added ${lastBatch.length} file(s) to ${company}`;
+      document.getElementById("recentBatchList").innerHTML = lastBatch
+        .map((r) => `<div>• <strong>${escapeHtml(r.name)}</strong> (${escapeHtml(r.tier)} · ${escapeHtml(r.size)})</div>`)
         .join("");
 
-      const clauseText = document.getElementById("clauseChangeInput").value.trim();
-      document.getElementById("reportBody").innerHTML = `
-        <p>${escapeHtml(p.summary)}</p>
-        ${clauseText ? `<p style="margin-top:10px; color:var(--text);"><strong>Clause Note:</strong> ${escapeHtml(clauseText)}</p>` : ""}
-      `;
-
-      renderGraph();
+      renderStoredFiles();
     }
 
-    function renderGraph() {
-      const presetKey = document.getElementById("presetSelect").value;
-      const p = PRESETS[presetKey] || PRESETS.hipaa_core;
-      const query = document.getElementById("nodeSearch").value.trim().toLowerCase();
+    function loadStarterSet() {
+      const company = getSelectedCompany();
+      fileStore[company] = [
+        { name: "01_MHT_Customer_BAA_ScribeHealth.txt", tier: "Tier 3 (Internal/Vendor)", size: "1 KB" },
+        { name: "02_MHT_Telehealth_Intake_SOP_042.txt", tier: "Tier 3 (Internal/Vendor)", size: "1 KB" },
+        { name: "03_MHT_Information_Security_Policy.txt", tier: "Tier 3 (Internal/Vendor)", size: "1 KB" },
+        { name: "04_MHT_Cloud_Subcontractor_BAA_Apex.txt", tier: "Tier 3 (Internal/Vendor)", size: "1 KB" },
+        { name: "05_MHT_AI_Governance_Policy_AIG_202.txt", tier: "Tier 3 (Internal/Vendor)", size: "1 KB" },
+        { name: "WA_MHMDA_RCW_19_373.txt", tier: "Tier 2 (State Law)", size: "4 KB" },
+        { name: "HIPAA_45_CFR_Part_164.txt", tier: "Tier 1 (Federal HIPAA)", size: "12 KB" }
+      ];
+      saveFileStore(fileStore);
+      renderStoredFiles();
+    }
 
-      const visibleNodes = query
-        ? p.nodes.filter(
-            (n) =>
-              n.label.toLowerCase().includes(query) ||
-              n.sub.toLowerCase().includes(query) ||
-              n.desc.toLowerCase().includes(query)
+    function tierBadgeClass(tierLabel) {
+      if (tierLabel.includes("Tier 1")) return "t1";
+      if (tierLabel.includes("Tier 2")) return "t2";
+      return "t3";
+    }
+
+    function renderStoredFiles() {
+      const filterSel = document.getElementById("storedCompanyFilter");
+      const company = filterSel ? filterSel.value : getSelectedCompany();
+      const query = (document.getElementById("storedSearchInput")?.value || "").trim().toLowerCase();
+
+      const allItems = fileStore[company] || [];
+      const filtered = query
+        ? allItems.filter(
+            (f) => f.name.toLowerCase().includes(query) || f.tier.toLowerCase().includes(query)
           )
-        : p.nodes;
+        : allItems;
 
-      const visibleIds = new Set(visibleNodes.map((n) => n.id));
-      const nodeById = Object.fromEntries(p.nodes.map((n) => [n.id, n]));
+      document.getElementById("storedCompanyHeading").textContent = company;
+      document.getElementById("storedCount").textContent = String(filtered.length);
 
-      const lines = p.edges
-        .filter(([a, b]) => visibleIds.has(a) && visibleIds.has(b))
-        .map(([a, b]) => {
-          const n1 = nodeById[a];
-          const n2 = nodeById[b];
-          return `<line x1="${n1.x}" y1="${n1.y}" x2="${n2.x}" y2="${n2.y}" stroke="rgba(165, 180, 252, 0.34)" stroke-width="2" />`;
+      const container = document.getElementById("storedFilesContainer");
+      if (!filtered.length) {
+        container.innerHTML = `<p class="detail-box">No stored files match for ${escapeHtml(company)}.</p>`;
+        return;
+      }
+
+      container.innerHTML = filtered
+        .map((f) => {
+          const realIdx = allItems.findIndex((item) => item.name === f.name);
+          return `
+            <div class="doc-item">
+              <div>
+                <span class="tier-pill ${tierBadgeClass(f.tier)}">${escapeHtml(f.tier)}</span>
+                <strong>${escapeHtml(f.name)}</strong>
+                <span style="color:var(--muted);">(${escapeHtml(f.size)})</span>
+              </div>
+              <div style="display:flex; gap:10px; align-items:center;">
+                <span class="ready-label">✓ Saved</span>
+                <button
+                  type="button"
+                  class="btn-ghost"
+                  style="padding:4px 9px; font-size:0.75rem;"
+                  onclick="deleteStoredFile('${escapeJs(company)}', ${realIdx})"
+                >Delete</button>
+              </div>
+            </div>`;
+        })
+        .join("");
+    }
+
+    function deleteStoredFile(company, index) {
+      if (index < 0 || !fileStore[company]) return;
+      fileStore[company].splice(index, 1);
+      saveFileStore(fileStore);
+      renderStoredFiles();
+    }
+
+    function clearStoredCompany() {
+      const filterSel = document.getElementById("storedCompanyFilter");
+      const company = filterSel ? filterSel.value : getSelectedCompany();
+      fileStore[company] = [];
+      saveFileStore(fileStore);
+      renderStoredFiles();
+    }
+
+    function applyScenario(key) {
+      const s = SCENARIOS[key] || SCENARIOS.sec164_502;
+      document.getElementById("graphImpactScore").textContent = s.score;
+      document.getElementById("graphImpactCaption").textContent = s.caption;
+      document.getElementById("dashAnchor").textContent = s.anchor;
+      document.getElementById("dashScore").textContent = s.score;
+      document.getElementById("dashNodeCount").textContent = String(s.nodes.length);
+
+      const nodeById = Object.fromEntries(s.nodes.map((n) => [n.id, n]));
+      document.getElementById("linksTableBody").innerHTML = s.edges
+        .map((e) => {
+          const a = nodeById[e.from];
+          const b = nodeById[e.to];
+          return `
+            <tr>
+              <td>${escapeHtml(a.label)}</td>
+              <td>${escapeHtml(b.label)}</td>
+              <td>Tier ${a.tier} → Tier ${b.tier}</td>
+              <td style="color:var(--muted);">${escapeHtml(e.rel)}</td>
+            </tr>`;
         })
         .join("");
 
-      const circles = visibleNodes
+      const override = document.getElementById("clauseOverrideInput").value.trim();
+      document.getElementById("reportContainer").innerHTML = `
+        <p>${escapeHtml(s.summary)}</p>
+        ${override ? `<p style="margin-top:10px; color:var(--text);"><strong>Simulated Clause Change:</strong> ${escapeHtml(override)}</p>` : ""}
+      `;
+
+      renderLayeredGraph();
+    }
+
+    function renderLayeredGraph() {
+      const key = document.getElementById("scenarioSelect").value;
+      const s = SCENARIOS[key] || SCENARIOS.sec164_502;
+      const q = (document.getElementById("graphSearch")?.value || "").trim().toLowerCase();
+
+      const lanes = [
+        { y: 18, h: 108, label: "TIER 3 · INTERNAL & VENDOR AGREEMENTS", stroke: "rgba(34, 197, 94, 0.25)", fill: "rgba(34, 197, 94, 0.04)", labelColor: "#86efac" },
+        { y: 148, h: 108, label: "TIER 2 · STATE HEALTH LAW LAYER", stroke: "rgba(56, 189, 248, 0.25)", fill: "rgba(56, 189, 248, 0.04)", labelColor: "#7dd3fc" },
+        { y: 278, h: 112, label: "TIER 1 · FEDERAL HIPAA BASE LAYER", stroke: "rgba(124, 92, 255, 0.3)", fill: "rgba(124, 92, 255, 0.05)", labelColor: "#c4b5fd" }
+      ];
+
+      const laneSvg = lanes
         .map(
-          (n) => `
-          <g style="cursor:pointer;" onclick="selectGraphNode('${n.id}')">
-            <circle cx="${n.x}" cy="${n.y}" r="${n.r}" fill="${n.color}" fill-opacity="0.24" stroke="${n.color}" stroke-width="2.5" />
-            <text x="${n.x}" y="${n.y + 4}" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="600">${escapeHtml(n.label)}</text>
-            <text x="${n.x}" y="${n.y + n.r + 15}" text-anchor="middle" fill="#cbd5e1" font-size="10">${escapeHtml(n.sub)}</text>
-          </g>`
+          (l) => `
+          <rect x="14" y="${l.y}" width="652" height="${l.h}" rx="10" fill="${l.fill}" stroke="${l.stroke}" />
+          <text x="26" y="${l.y + 18}" fill="${l.labelColor}" font-size="10" font-weight="700" letter-spacing="0.6">${l.label}</text>`
         )
         .join("");
 
-      document.getElementById("graphSvg").innerHTML = lines + circles;
+      const visibleNodes = q
+        ? s.nodes.filter(
+            (n) =>
+              n.label.toLowerCase().includes(q) ||
+              n.sub.toLowerCase().includes(q) ||
+              n.desc.toLowerCase().includes(q)
+          )
+        : s.nodes;
+
+      const visibleSet = new Set(visibleNodes.map((n) => n.id));
+      const map = Object.fromEntries(s.nodes.map((n) => [n.id, n]));
+
+      const edgeSvg = s.edges
+        .filter((e) => visibleSet.has(e.from) && visibleSet.has(e.to))
+        .map((e) => {
+          const a = map[e.from];
+          const b = map[e.to];
+          const y1 = a.y + a.h / 2;
+          const y2 = b.y - b.h / 2;
+          return `<line x1="${a.x}" y1="${y1}" x2="${b.x}" y2="${y2}" stroke="rgba(180, 192, 255, 0.34)" stroke-width="1.8" />`;
+        })
+        .join("");
+
+      const nodeSvg = visibleNodes
+        .map((n) => {
+          const rx = n.x - n.w / 2;
+          const ry = n.y - n.h / 2 + 6;
+          return `
+            <g style="cursor:pointer;" onclick="selectNode('${n.id}')">
+              <rect x="${rx}" y="${ry}" width="${n.w}" height="${n.h}" rx="9" fill="${n.fill}" stroke="${n.stroke}" stroke-width="1.8" />
+              <text x="${n.x}" y="${ry + 19}" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="700">${escapeHtml(n.label)}</text>
+              <text x="${n.x}" y="${ry + 34}" text-anchor="middle" fill="#cbd5e1" font-size="9.5">${escapeHtml(n.sub)}</text>
+            </g>`;
+        })
+        .join("");
+
+      document.getElementById("layeredSvg").innerHTML = laneSvg + edgeSvg + nodeSvg;
     }
 
-    function selectGraphNode(nodeId) {
-      const presetKey = document.getElementById("presetSelect").value;
-      const p = PRESETS[presetKey] || PRESETS.hipaa_core;
-      const node = p.nodes.find((n) => n.id === nodeId);
+    function selectNode(nodeId) {
+      const key = document.getElementById("scenarioSelect").value;
+      const s = SCENARIOS[key] || SCENARIOS.sec164_502;
+      const node = s.nodes.find((n) => n.id === nodeId);
       if (!node) return;
 
-      document.getElementById("nodeDetailBox").innerHTML = `
-        <div class="insight-item"><strong>${escapeHtml(node.label)} (${escapeHtml(node.sub)}):</strong> ${escapeHtml(node.desc)}</div>
+      const linked = s.edges
+        .filter((e) => e.from === node.id || e.to === node.id)
+        .map((e) => {
+          const otherId = e.from === node.id ? e.to : e.from;
+          const other = s.nodes.find((x) => x.id === otherId);
+          return `${other.label} (Tier ${other.tier}): ${e.rel}`;
+        });
+
+      document.getElementById("selectedNodeInfo").innerHTML = `
+        <strong>${escapeHtml(node.label)} · Tier ${node.tier}</strong>
+        <p style="margin-top:6px;">${escapeHtml(node.desc)}</p>
+        ${
+          linked.length
+            ? `<ul style="margin-top:8px; padding-left:16px; color:var(--text);">${linked.map((x) => `<li>${escapeHtml(x)}</li>`).join("")}</ul>`
+            : ""
+        }
       `;
     }
 
     async function runAnalysis() {
-      const presetKey = document.getElementById("presetSelect").value;
-      loadPreset(presetKey);
-
-      const p = PRESETS[presetKey] || PRESETS.hipaa_core;
-      const clauseNote = document.getElementById("clauseChangeInput").value.trim();
-      const key = document.getElementById("sessionApiKey").value.trim() || sessionKeyMemory;
-      const endpoint = document.getElementById("apiEndpoint").value.trim();
-      const model = document.getElementById("apiModel").value.trim();
-
-      if (!key || !endpoint || !model) {
-        openTab("reports");
-        return;
-      }
-
+      const key = document.getElementById("scenarioSelect").value;
+      applyScenario(key);
       openTab("reports");
-      const reportEl = document.getElementById("reportBody");
+
+      const s = SCENARIOS[key] || SCENARIOS.sec164_502;
+      const override = document.getElementById("clauseOverrideInput").value.trim();
+      const apiKey = document.getElementById("sessionKeyInput").value.trim() || sessionKeyMemory;
+      const endpoint = document.getElementById("apiEndpointInput").value.trim();
+      const model = document.getElementById("apiModelInput").value.trim();
+
+      if (!apiKey || !endpoint || !model) return;
+
+      const reportEl = document.getElementById("reportContainer");
       reportEl.innerHTML = `<p>Running analysis with your session API key...</p>`;
 
       try {
-        const response = await fetch(endpoint, {
+        const res = await fetch(endpoint, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
-            Authorization: `Bearer ${key}`
+            Authorization: `Bearer ${apiKey}`
           },
           body: JSON.stringify({
             model,
             messages: [
               {
                 role: "system",
-                content: "You are a concise healthcare compliance impact assistant. Summarize affected documents and next steps."
+                content: "You are a concise healthcare compliance assistant explaining impacts across Tier 1 (Federal HIPAA), Tier 2 (State Law), and Tier 3 (Internal/Vendor)."
               },
               {
                 role: "user",
-                content: `Anchor: ${p.anchor}\nSummary: ${p.summary}\nClause Change: ${clauseNote || "None specified"}`
+                content: `Anchor: ${s.anchor}\nSummary: ${s.summary}\nClause Change: ${override || "None"}`
               }
             ],
             temperature: 0.2
           })
         });
-
-        if (!response.ok) {
-          throw new Error(`HTTP ${response.status}`);
-        }
-
-        const data = await response.json();
-        const text = data.choices?.[0]?.message?.content || "No response text returned.";
-        reportEl.innerHTML = `<div style="white-space:pre-wrap; color:var(--text);">${escapeHtml(text)}</div>`;
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const json = await res.json();
+        const out = json.choices?.[0]?.message?.content || "No response returned.";
+        reportEl.innerHTML = `<div style="white-space:pre-wrap; color:var(--text);">${escapeHtml(out)}</div>`;
       } catch (err) {
         reportEl.innerHTML = `
-          <p>${escapeHtml(p.summary)}</p>
-          <p style="margin-top:8px; color:#fcd34d;">Could not reach external API (${escapeHtml(err.message)}). Showing local simulation report.</p>
+          <p>${escapeHtml(s.summary)}</p>
+          <p style="margin-top:8px; color:#fcd34d;">Session API call skipped or failed (${escapeHtml(err.message)}). Showing local three-tier summary.</p>
         `;
       }
     }
 
     function saveSessionKey() {
-      sessionKeyMemory = document.getElementById("sessionApiKey").value.trim();
+      sessionKeyMemory = document.getElementById("sessionKeyInput").value.trim();
       document.getElementById("sessionKeyStatus").textContent = sessionKeyMemory
-        ? "Session API key saved in memory for this tab only."
+        ? "Session API key stored in memory for this browser tab only."
         : "No key entered. Using local simulation.";
     }
 
     function clearSessionKey() {
       sessionKeyMemory = "";
-      document.getElementById("sessionApiKey").value = "";
+      document.getElementById("sessionKeyInput").value = "";
       document.getElementById("sessionKeyStatus").textContent = "Session API key cleared.";
     }
 
-    function escapeHtml(value) {
-      return String(value)
+    function escapeHtml(val) {
+      return String(val)
         .replaceAll("&", "&amp;")
         .replaceAll("<", "&lt;")
         .replaceAll(">", "&gt;")
         .replaceAll('"', "&quot;");
     }
 
-    renderFileList();
-    loadPreset("hipaa_core");
+    function escapeJs(val) {
+      return String(val).replaceAll("\\", "\\\\").replaceAll("'", "\\'");
+    }
+
+    renderStoredFiles();
+    applyScenario("sec164_502");
   </script>
 </body>
 </html>
