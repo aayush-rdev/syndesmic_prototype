@@ -1,298 +1,1311 @@
-
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Syndesmic | Document Intelligence</title>
-<meta name="description" content="Syndesmic explores document dependency intelligence for interconnected healthcare documentation.">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Syndesmic — Healthcare Compliance Intelligence</title>
+  <style>
+    :root {
+      --bg-950: #050612;
+      --bg-900: #080b1f;
+      --bg-800: #0e1330;
+      --card: rgba(15, 20, 48, 0.88);
+      --card-solid: #111738;
+      --border: rgba(139, 122, 255, 0.22);
+      --border-bright: rgba(155, 135, 255, 0.5);
+      --text: #f5f7ff;
+      --muted: #9aa4c7;
+      --violet: #7c5cff;
+      --violet-bright: #9d85ff;
+      --violet-glow: rgba(124, 92, 255, 0.38);
+      --blue: #3b82f6;
+      --cyan: #38bdf8;
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --red: #ef4444;
+    }
 
-<style>
-:root {
-  --bg: #080e19;
-  --panel: #111c2d;
-  --text: #f3f6fc;
-  --muted: #a5b2c5;
-  --accent: #68a9ff;
-  --border: #26364d;
-}
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
-body {
-  background: var(--bg);
-  color: var(--text);
-  font-family: Inter, Arial, sans-serif;
-  line-height: 1.7;
-}
-a { color: inherit; text-decoration: none; }
-.container { width: min(1100px, 90%); margin: auto; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-nav {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 24px 0;
-  border-bottom: 1px solid var(--border);
-}
-.logo { font-size: 23px; font-weight: 800; letter-spacing: 2px; }
-.logo span { color: var(--accent); }
-.nav-links { display: flex; gap: 25px; color: var(--muted); font-size: 14px; }
-.nav-links a:hover { color: white; }
+    html {
+      scroll-behavior: smooth;
+    }
 
-.hero { padding: 110px 0 90px; max-width: 850px; }
-.eyebrow {
-  color: var(--accent);
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  font-size: 12px;
-  font-weight: bold;
-}
-h1 {
-  font-size: clamp(42px, 7vw, 72px);
-  line-height: 1.08;
-  margin: 22px 0;
-  letter-spacing: -2px;
-}
-h1 span { color: var(--accent); }
-.hero p, .section-intro {
-  color: var(--muted);
-  font-size: 18px;
-  max-width: 680px;
-}
-.buttons { display: flex; gap: 14px; margin-top: 32px; flex-wrap: wrap; }
-.btn {
-  padding: 12px 21px;
-  border-radius: 7px;
-  background: var(--accent);
-  color: #07101e;
-  font-weight: bold;
-}
-.btn.secondary {
-  background: transparent;
-  border: 1px solid var(--border);
-  color: white;
-}
+    body {
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 72% 16%, rgba(124, 92, 255, 0.24), transparent 40%),
+        radial-gradient(circle at 18% 82%, rgba(56, 189, 248, 0.12), transparent 42%),
+        linear-gradient(180deg, var(--bg-950) 0%, var(--bg-900) 52%, var(--bg-950) 100%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
 
-section { padding: 75px 0; border-top: 1px solid var(--border); }
-.section-label { color: var(--accent); font-size: 12px; letter-spacing: 2px; font-weight: bold; }
-h2 { font-size: 34px; margin: 12px 0; }
-.section-intro { font-size: 16px; margin-bottom: 35px; }
+    button,
+    input,
+    select,
+    textarea {
+      font-family: inherit;
+    }
 
-.cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 18px;
-}
-.card {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 25px;
-}
-.card .number { color: var(--accent); font-size: 13px; font-weight: bold; }
-.card h3 { margin: 12px 0 8px; font-size: 19px; }
-.card p { color: var(--muted); font-size: 14px; }
+    /* Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 32px;
+      background: rgba(5, 6, 18, 0.84);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
 
-.workflow {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-  background: var(--panel);
-  padding: 28px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-}
-.workflow div {
-  flex: 1;
-  min-width: 120px;
-  text-align: center;
-}
-.workflow strong { display: block; color: var(--accent); }
-.workflow small { color: var(--muted); }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.08rem;
+      cursor: pointer;
+      user-select: none;
+    }
 
-.demo {
-  min-height: 190px;
-  display: grid;
-  place-items: center;
-  text-align: center;
-  border: 1px dashed #49617e;
-  border-radius: 12px;
-  background: var(--panel);
-  padding: 30px;
-}
-.demo p { color: var(--muted); }
+    .brand-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--violet), var(--cyan));
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.92rem;
+      box-shadow: 0 0 18px var(--violet-glow);
+    }
 
-.tech-list { display: flex; flex-wrap: wrap; gap: 10px; }
-.tech-list span {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 30px;
-  padding: 8px 15px;
-  color: #c7d7ed;
-  font-size: 13px;
-}
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
 
-footer {
-  padding: 35px 0;
-  border-top: 1px solid var(--border);
-  color: var(--muted);
-  font-size: 13px;
-}
-footer a { color: var(--accent); }
+    .nav-link {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      padding: 6px 2px;
+      transition: color 0.15s ease;
+    }
 
-@media(max-width:650px) {
-  .nav-links { gap: 12px; font-size: 12px; }
-  .hero { padding: 75px 0; }
-  .workflow { flex-direction: column; }
-  .workflow div { width: 100%; }
-}
-</style>
+    .nav-link:hover,
+    .nav-link.active {
+      color: #fff;
+    }
+
+    .open-app-btn {
+      border: none;
+      background: linear-gradient(135deg, var(--violet), #5c3be0);
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.88rem;
+      padding: 9px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 6px 22px var(--violet-glow);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .open-app-btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.08);
+    }
+
+    .page-view {
+      display: none;
+    }
+
+    .page-view.active {
+      display: block;
+    }
+
+    /* Intro Page */
+    .intro-container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 44px 32px 64px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.02fr 1.08fr;
+      gap: 36px;
+      align-items: center;
+      margin-bottom: 42px;
+    }
+
+    .pill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: rgba(124, 92, 255, 0.15);
+      border: 1px solid var(--border);
+      color: #c4b5fd;
+      font-size: 0.78rem;
+      font-weight: 500;
+      margin-bottom: 18px;
+    }
+
+    .hero-title {
+      font-size: clamp(2.2rem, 4.3vw, 3.5rem);
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .hero-title .accent {
+      color: var(--violet-bright);
+    }
+
+    .hero-sub {
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 530px;
+      margin-bottom: 24px;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-grad {
+      border: none;
+      background: linear-gradient(135deg, var(--violet), #5c3be0);
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 11px 20px;
+      border-radius: 9px;
+      cursor: pointer;
+      box-shadow: 0 6px 20px var(--violet-glow);
+    }
+
+    .btn-ghost {
+      border: 1px solid var(--border-bright);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text);
+      font-weight: 500;
+      font-size: 0.9rem;
+      padding: 11px 20px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+
+    /* Hero Preview Card */
+    .hero-preview {
+      background: var(--card);
+      border: 1px solid var(--border-bright);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+    }
+
+    .preview-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.82rem;
+    }
+
+    .live-badge {
+      color: #86efac;
+      font-weight: 600;
+    }
+
+    .preview-layout {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 14px;
+    }
+
+    .preview-panel {
+      background: rgba(6, 9, 24, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .risk-stat {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #fca5a5;
+      line-height: 1.1;
+      margin-top: 6px;
+    }
+
+    .mini-doc {
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: rgba(124, 92, 255, 0.11);
+      border: 1px solid rgba(124, 92, 255, 0.24);
+      font-size: 0.78rem;
+      margin-top: 8px;
+    }
+
+    .feature-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+
+    .feature-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .feature-box h3 {
+      font-size: 0.95rem;
+      margin-bottom: 6px;
+    }
+
+    .feature-box p {
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    .about-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+    }
+
+    .about-card h2 {
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+    }
+
+    .about-card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    /* Workspace Shell */
+    .workspace {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      min-height: calc(100vh - 61px);
+    }
+
+    .sidebar {
+      background: rgba(5, 7, 19, 0.94);
+      border-right: 1px solid var(--border);
+      padding: 18px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .side-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .side-item {
+      width: 100%;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .side-item:hover {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+    }
+
+    .side-item.active {
+      background: linear-gradient(90deg, rgba(124, 92, 255, 0.28), rgba(124, 92, 255, 0.08));
+      border-color: var(--border-bright);
+      color: #fff;
+      box-shadow: 0 0 18px rgba(124, 92, 255, 0.18);
+    }
+
+    .side-card {
+      background: rgba(124, 92, 255, 0.1);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .side-card strong {
+      display: block;
+      color: #fff;
+      font-size: 0.84rem;
+      margin-bottom: 4px;
+    }
+
+    .workspace-main {
+      padding: 24px 28px 44px;
+    }
+
+    .ws-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .ws-header h1 {
+      font-size: 1.5rem;
+      letter-spacing: -0.02em;
+    }
+
+    .ws-header p {
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    .ws-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .ws-select {
+      background: var(--card-solid);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+    }
+
+    .tab-pane {
+      display: none;
+    }
+
+    .tab-pane.active {
+      display: block;
+    }
+
+    /* Upload Pane */
+    .upload-drop {
+      border: 1.5px dashed var(--border-bright);
+      border-radius: 16px;
+      padding: 36px 20px;
+      text-align: center;
+      background: radial-gradient(circle at center, rgba(124, 92, 255, 0.2), rgba(10, 14, 36, 0.8));
+      margin-bottom: 20px;
+    }
+
+    .upload-drop h3 {
+      font-size: 1.08rem;
+      margin-bottom: 6px;
+    }
+
+    .upload-drop p {
+      color: var(--muted);
+      font-size: 0.86rem;
+      margin-bottom: 14px;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .doc-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(7, 10, 26, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      margin-bottom: 8px;
+      font-size: 0.86rem;
+    }
+
+    .ready-label {
+      color: #86efac;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    /* Graph & Dashboard Layout */
+    .graph-grid {
+      display: grid;
+      grid-template-columns: 1.55fr 0.85fr;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .graph-stage {
+      background: rgba(6, 8, 22, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    .graph-top-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .search-box {
+      background: var(--card-solid);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 0.84rem;
+      min-width: 200px;
+    }
+
+    svg.network-svg {
+      width: 100%;
+      height: 360px;
+      display: block;
+      border-radius: 10px;
+      background:
+        radial-gradient(circle at 50% 50%, rgba(124, 92, 255, 0.16), rgba(6, 8, 22, 0.96));
+    }
+
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding-top: 10px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin-right: 5px;
+    }
+
+    .right-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .score-num {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #fca5a5;
+    }
+
+    .insight-item {
+      font-size: 0.84rem;
+      color: var(--muted);
+      padding: 7px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .insight-item:last-child {
+      border-bottom: none;
+    }
+
+    .alert-banner {
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.83rem;
+      color: #fecaca;
+    }
+
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .kpi-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .kpi-box span {
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    .kpi-box strong {
+      display: block;
+      font-size: 1.5rem;
+      margin-top: 4px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+
+    th,
+    td {
+      text-align: left;
+      padding: 10px 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    th {
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .badge-sev {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 600;
+    }
+
+    .sev-high {
+      background: rgba(239, 68, 68, 0.2);
+      color: #fca5a5;
+    }
+
+    .sev-mid {
+      background: rgba(245, 158, 11, 0.2);
+      color: #fcd34d;
+    }
+
+    .sev-low {
+      background: rgba(34, 197, 94, 0.2);
+      color: #86efac;
+    }
+
+    .form-row {
+      margin-bottom: 14px;
+    }
+
+    .form-row label {
+      display: block;
+      font-size: 0.83rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .input-field,
+    .textarea-field {
+      width: 100%;
+      background: rgba(6, 9, 24, 0.88);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px 12px;
+      font-size: 0.86rem;
+    }
+
+    .textarea-field {
+      min-height: 82px;
+      resize: vertical;
+    }
+
+    .status-note {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .graph-grid,
+      .workspace,
+      .preview-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .feature-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .sidebar {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+    }
+
+    @media (max-width: 620px) {
+      .topbar {
+        padding: 12px 16px;
+      }
+
+      .nav-links {
+        gap: 12px;
+      }
+
+      .feature-strip,
+      .kpi-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
-
 <body>
-<div class="container">
-
-<nav>
-  <a class="logo" href="#">SYN<span>DESMIC</span></a>
-  <div class="nav-links">
-    <a href="#problem">Problem</a>
-    <a href="#technology">Technology</a>
-    <a href="#demo">Demo</a>
-  </div>
-</nav>
-
-<header class="hero">
-  <div class="eyebrow">Document Intelligence Project</div>
-  <h1>Understand how your <span>documents connect.</span></h1>
-  <p>
-    Syndesmic is a document intelligence project exploring how
-    interconnected healthcare documentation can be analyzed to
-    identify potential downstream impacts when requirements change.
-  </p>
-  <div class="buttons">
-    <a class="btn" href="#demo">Explore the project</a>
-    <a class="btn secondary"
-       href="https://github.com/aayush-rdev/syndesmic-showcase"
-       target="_blank">View GitHub</a>
-  </div>
-</header>
-
-<section id="problem">
-  <div class="section-label">01 / THE PROBLEM</div>
-  <h2>Documents don't exist in isolation.</h2>
-  <p class="section-intro">
-    Healthcare organizations work with interconnected agreements,
-    policies, and supporting documentation. A change in one document
-    may create a need to review others.
-  </p>
-  <div class="cards">
-    <article class="card">
-      <div class="number">CHALLENGE 01</div>
-      <h3>Fragmented information</h3>
-      <p>Important references and dependencies can be spread across many documents.</p>
-    </article>
-    <article class="card">
-      <div class="number">CHALLENGE 02</div>
-      <h3>Manual review</h3>
-      <p>Finding relevant relationships across a collection of documents can be time-consuming.</p>
-    </article>
-    <article class="card">
-      <div class="number">CHALLENGE 03</div>
-      <h3>Understanding impact</h3>
-      <p>Teams need a clearer way to investigate which documents may warrant further review.</p>
-    </article>
-  </div>
-</section>
-
-<section id="technology">
-  <div class="section-label">02 / THE APPROACH</div>
-  <h2>From documents to insights.</h2>
-  <p class="section-intro">
-    Syndesmic combines document processing, relationship analysis,
-    and language-model-assisted explanations.
-  </p>
-
-  <div class="workflow">
-    <div><strong>01</strong><b>Document input</b><br><small>PDF documents</small></div>
-    <div><strong>→</strong></div>
-    <div><strong>02</strong><b>Extraction</b><br><small>Text processing</small></div>
-    <div><strong>→</strong></div>
-    <div><strong>03</strong><b>Analysis</b><br><small>Relationships and dependencies</small></div>
-    <div><strong>→</strong></div>
-    <div><strong>04</strong><b>Explanation</b><br><small>LLM-assisted findings</small></div>
-  </div>
-
-  <div style="height:25px"></div>
-  <div class="cards">
-    <article class="card">
-      <h3>Document processing</h3>
-      <p>Extracting and preparing text from PDF documents for analysis.</p>
-    </article>
-    <article class="card">
-      <h3>Dependency intelligence</h3>
-      <p>Exploring connections between documents and identifying potentially affected material.</p>
-    </article>
-    <article class="card">
-      <h3>LLM-assisted explanations</h3>
-      <p>Making analysis results easier to interpret through explanations and supporting references.</p>
-    </article>
-  </div>
-</section>
-
-<section id="demo">
-  <div class="section-label">03 / PRODUCT DEMONSTRATION</div>
-  <h2>See the project in action.</h2>
-  <p class="section-intro">
-    A demonstration of the current Syndesmic application and its
-    document-analysis workflow.
-  </p>
-  <div class="demo">
-    <div>
-      <h3>Demonstration coming soon</h3>
-      <p>Replace this area with screenshots or a link to your recorded product walkthrough.</p>
+  <header class="topbar">
+    <div class="brand" onclick="showPage('intro')">
+      <div class="brand-icon">S</div>
+      <span>Syndesmic</span>
     </div>
-  </div>
-</section>
 
-<section>
-  <div class="section-label">04 / TECHNOLOGY</div>
-  <h2>Built through experimentation.</h2>
-  <p class="section-intro">
-    The project combines software development, document processing,
-    and AI-assisted analysis.
-  </p>
-  <div class="tech-list">
-    <span>Python</span>
-    <span>PDF Processing</span>
-    <span>Document Analysis</span>
-    <span>LLMs</span>
-    <span>Information Retrieval</span>
-    <span>Web Development</span>
-  </div>
-</section>
+    <nav class="nav-links" aria-label="Main Navigation">
+      <button class="nav-link active" data-page="intro" onclick="showPage('intro')">Home</button>
+      <button class="nav-link" onclick="jumpToSection('features')">Features</button>
+      <button class="nav-link" data-page="app" onclick="showPage('app')">Demo</button>
+      <button class="nav-link" onclick="jumpToSection('about')">About</button>
+    </nav>
 
-<section>
-  <div class="section-label">05 / EXPLORE</div>
-  <h2>Follow the development.</h2>
-  <p class="section-intro">
-    Syndesmic is an independently developed project.
-    Explore the source code and follow its progress.
-  </p>
-  <div class="buttons">
-    <a class="btn"
-       href="https://github.com/aayush-rdev/syndesmic-showcase"
-       target="_blank">Explore the repository</a>
-  </div>
-</section>
+    <button class="open-app-btn" onclick="showPage('app')">Open App →</button>
+  </header>
 
-<footer>
-  <p>© 2026 Syndesmic · Independent student-built technology project</p>
-  <p style="margin-top:8px">Research and development project. Not a certified healthcare compliance system or legal advice.</p>
-</footer>
+  <!-- PAGE 1: INTRODUCTION -->
+  <main id="page-intro" class="page-view active">
+    <div class="intro-container">
+      <section class="hero-grid">
+        <div>
+          <div class="pill-tag">Compliance Intelligence · Healthcare</div>
+          <h1 class="hero-title">
+            Syndesmic Compliance Intelligence, <span class="accent">Built for Healthcare.</span>
+          </h1>
+          <p class="hero-sub">
+            Map agreements, policies, and regulatory anchors in one graph to spot downstream
+            compliance impacts when requirements or clauses change.
+          </p>
+          <div class="hero-btns">
+            <button class="btn-grad" onclick="showPage('app')">Try the Demo →</button>
+            <button class="btn-ghost" onclick="jumpToSection('about')">Learn More ↓</button>
+          </div>
+        </div>
 
-</div>
-</body>
-</html>
+        <div class="hero-preview">
+          <div class="preview-bar">
+            <strong>Regulatory Impact Overview</strong>
+            <span class="live-badge">● Analysis Ready</span>
+          </div>
+          <div class="preview-layout">
+            <div class="preview-panel">
+              <div style="font-size:0.78rem; color:var(--muted);">HIPAA Anchor · 45 CFR Part 164</div>
+              <div class="risk-stat">67%</div>
+              <div style="font-size:0.8rem; color:#fca5a5; margin-bottom:8px;">High Impact</div>
+              <p style="font-size:0.78rem; color:var(--muted);">
+                Connects BAAs, internal policies, SOPs, and vendor contracts around shared rules.
+              </p>
+            </div>
+            <div class="preview-panel">
+              <div style="font-size:0.78rem; color:var(--muted);">Key Affected Documents</div>
+              <div class="mini-doc">BAA_Agreement.pdf</div>
+              <div class="mini-doc">HIPAA_Policy.docx</div>
+              <div class="mini-doc">Vendor_Contract.pdf</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="features" class="feature-strip" aria-label="Key Features">
+        <div class="feature-box">
+          <h3>Graph-Linked Insights</h3>
+          <p>Trace how regulatory or clause shifts ripple across connected agreements.</p>
+        </div>
+        <div class="feature-box">
+          <h3>HIPAA-Focused Anchors</h3>
+          <p>Center reviews around safeguards and disclosure rules like § 164.312 and § 164.502.</p>
+        </div>
+        <div class="feature-box">
+          <h3>Interactive Workspace</h3>
+          <p>Upload files or sample sets, inspect graph nodes, and review flagged documents.</p>
+        </div>
+        <div class="feature-box">
+          <h3>Static Hosting Ready</h3>
+          <p>Runs cleanly on GitHub Pages with sample data or optional session API input.</p>
+        </div>
+      </section>
+
+      <section id="about" class="about-card">
+        <h2>About Syndesmic</h2>
+        <p>
+          Syndesmic helps teams see which policies, business associate agreements (BAAs), and vendor
+          contracts may need review when a rule or clause changes. Switch to <strong>Open App</strong>
+          to test the upload view, impact graph, dashboard, and report summary.
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <!-- PAGE 2: APP WORKSPACE -->
+  <section id="page-app" class="page-view">
+    <div class="workspace">
+      <aside class="sidebar">
+        <div class="side-list">
+          <button class="side-item" data-tab="upload" onclick="openTab('upload')">Upload</button>
+          <button class="side-item" data-tab="dashboard" onclick="openTab('dashboard')">Dashboard</button>
+          <button class="side-item active" data-tab="graph" onclick="openTab('graph')">Graph View</button>
+          <button class="side-item" data-tab="reports" onclick="openTab('reports')">Reports</button>
+          <button class="side-item" data-tab="settings" onclick="openTab('settings')">Settings</button>
+        </div>
+
+        <div class="side-card">
+          <strong>Built for Healthcare Compliance</strong>
+          Sample data runs locally in the browser; optional API keys stay only in session memory.
+        </div>
+      </aside>
+
+      <div class="workspace-main">
+        <div class="ws-header">
+          <div>
+            <h1 id="wsTitle">Regulatory Impact Graph</h1>
+            <p id="wsSubtitle">Explore how regulatory changes affect agreements, policies, and vendors.</p>
+          </div>
+          <div class="ws-actions">
+            <select id="presetSelect" class="ws-select" onchange="loadPreset(this.value)">
+              <option value="hipaa_core">Preset: HIPAA Core Safeguards</option>
+              <option value="uses_disclosures">Preset: § 164.502 Disclosures</option>
+              <option value="vendor_ai">Preset: External AI / Vendor Clause</option>
+            </select>
+            <button class="btn-grad" style="padding:8px 14px; font-size:0.84rem;" onclick="runAnalysis()">Run Analysis</button>
+          </div>
+        </div>
+
+        <!-- UPLOAD TAB -->
+        <div id="tab-upload" class="tab-pane">
+          <div class="upload-drop">
+            <h3>Upload Documents</h3>
+            <p>Add agreements, policies, or load sample healthcare files (PDF, DOCX, TXT, JSON).</p>
+            <input type="file" id="fileInput" multiple style="display:none;" onchange="onFileUpload(event)" />
+            <button class="btn-grad" onclick="document.getElementById('fileInput').click()">Browse Files</button>
+            <button class="btn-ghost" onclick="loadSampleFiles()">Load Sample Files</button>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <span>Uploaded Files (<span id="fileCount">3</span>)</span>
+              <button class="btn-ghost" style="padding:5px 10px; font-size:0.78rem;" onclick="openTab('graph')">Open Graph View →</button>
+            </div>
+            <div id="fileRows"></div>
+          </div>
+        </div>
+
+        <!-- DASHBOARD TAB -->
+        <div id="tab-dashboard" class="tab-pane">
+          <div class="kpi-row">
+            <div class="kpi-box">
+              <span>Overall Impact Score</span>
+              <strong id="dashScore" style="color:#fca5a5;">72%</strong>
+            </div>
+            <div class="kpi-box">
+              <span>Primary Anchor</span>
+              <strong id="dashAnchor" style="color:var(--violet-bright);">HIPAA § 164.312</strong>
+            </div>
+            <div class="kpi-box">
+              <span>Related Documents</span>
+              <strong id="dashCount">3</strong>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><span>Related Documents</span></div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Document</th>
+                  <th>Impact Score</th>
+                  <th>Status</th>
+                  <th>Review Note</th>
+                </tr>
+              </thead>
+              <tbody id="relatedDocsBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- GRAPH VIEW TAB -->
+        <div id="tab-graph" class="tab-pane active">
+          <div class="graph-grid">
+            <div class="graph-stage">
+              <div class="graph-top-controls">
+                <input
+                  id="nodeSearch"
+                  class="search-box"
+                  type="text"
+                  placeholder="Search nodes..."
+                  oninput="renderGraph()"
+                />
+                <span style="font-size:0.78rem; color:var(--muted); align-self:center;">Click any node to inspect</span>
+              </div>
+
+              <svg id="graphSvg" class="network-svg" viewBox="0 0 640 360" role="img" aria-label="Regulatory impact node graph"></svg>
+
+              <div class="legend-row">
+                <span><i class="dot" style="background:#7c5cff;"></i>Regulation</span>
+                <span><i class="dot" style="background:#38bdf8;"></i>Agreement</span>
+                <span><i class="dot" style="background:#22c55e;"></i>Policy</span>
+                <span><i class="dot" style="background:#f59e0b;"></i>Vendor / SOP</span>
+              </div>
+            </div>
+
+            <div class="right-stack">
+              <div class="panel" style="margin-bottom:0;">
+                <div class="panel-head"><span>Compliance Impact</span></div>
+                <div id="graphScore" class="score-num">72%</div>
+                <p style="font-size:0.82rem; color:var(--muted); margin-top:4px;">
+                  Impact score across linked policies and agreements.
+                </p>
+              </div>
+
+              <div class="panel" style="margin-bottom:0;">
+                <div class="panel-head"><span>Selected Node / Key Insights</span></div>
+                <div id="nodeDetailBox">
+                  <div class="insight-item"><strong>HIPAA (45 CFR Part 164):</strong> Central regulatory anchor connecting agreements and policies.</div>
+                  <div class="insight-item"><strong>BAA &amp; Policy Links:</strong> Review safeguard and data-handling clauses when rules change.</div>
+                </div>
+              </div>
+
+              <div class="panel" style="margin-bottom:0;">
+                <div class="panel-head"><span>Critical Alerts</span></div>
+                <div id="alertBox" class="alert-banner">
+                  Possible BAA &amp; policy alignment check needed when anchor rules update.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><span>Clause Change &amp; Next Steps</span></div>
+            <div class="form-row">
+              <label for="clauseChangeInput">Optional Clause / Policy Update Note</label>
+              <textarea
+                id="clauseChangeInput"
+                class="textarea-field"
+                placeholder="Example: Updated Section 5.1 to restrict sending PHI to external model endpoints..."
+              ></textarea>
+            </div>
+            <button class="btn-grad" onclick="runAnalysis()">Generate Impact Report</button>
+          </div>
+        </div>
+
+        <!-- REPORTS TAB -->
+        <div id="tab-reports" class="tab-pane">
+          <div class="panel">
+            <div class="panel-head"><span>Compliance Impact Report</span></div>
+            <div id="reportBody" style="color:var(--muted); font-size:0.9rem;"></div>
+          </div>
+        </div>
+
+        <!-- SETTINGS TAB -->
+        <div id="tab-settings" class="tab-pane">
+          <div class="panel">
+            <div class="panel-head"><span>Session API Settings (Optional)</span></div>
+            <div class="form-row">
+              <label for="apiEndpoint">OpenAI-Compatible Endpoint</label>
+              <input id="apiEndpoint" class="input-field" type="text" value="https://api.groq.com/openai/v1/chat/completions" />
+            </div>
+            <div class="form-row">
+              <label for="apiModel">Model Name</label>
+              <input id="apiModel" class="input-field" type="text" value="openai/gpt-oss-120b" />
+            </div>
+            <div class="form-row">
+              <label for="sessionApiKey">Session API Key (kept only in memory for this browser tab)</label>
+              <input id="sessionApiKey" class="input-field" type="password" placeholder="Optional — leave empty to use local simulation" />
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button class="btn-grad" onclick="saveSessionKey()">Save for Session</button>
+              <button class="btn-ghost" onclick="clearSessionKey()">Clear Key</button>
+            </div>
+            <div id="sessionKeyStatus" class="status-note">
+              No session key saved. Using local browser simulation.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const PRESETS = {
+      hipaa_core: {
+        score: "72%",
+        anchor: "HIPAA § 164.312",
+        alert: "Possible BAA alignment check needed when technical safeguard rules change.",
+        summary:
+          "Changes tied to HIPAA technical safeguards connect across your BAA, internal privacy/security policy, and vendor contract.",
+        nodes: [
+          { id: "hipaa", label: "HIPAA", sub: "45 CFR Part 164", x: 320, y: 180, r: 34, color: "#7c5cff", desc: "Federal regulatory anchor linked to agreements, policies, and state rules." },
+          { id: "baa", label: "BAA", sub: "Agreement", x: 320, y: 74, r: 24, color: "#38bdf8", desc: "Business Associate Agreement covering safeguard and breach obligations." },
+          { id: "policy", label: "Privacy Policy", sub: "Policy", x: 472, y: 122, r: 24, color: "#22c55e", desc: "Internal privacy policy governing access and handling rules." },
+          { id: "state", label: "State Law", sub: "WA / State", x: 446, y: 274, r: 24, color: "#3b82f6", desc: "State-level health privacy requirements mapped alongside federal rules." },
+          { id: "sop", label: "SOP", sub: "Clinical", x: 194, y: 274, r: 24, color: "#f59e0b", desc: "Standard operating procedure for day-to-day clinical workflows." },
+          { id: "vendor", label: "Vendor", sub: "TechCo", x: 168, y: 122, r: 24, color: "#f59e0b", desc: "Third-party vendor contract subject to downstream compliance terms." }
+        ],
+        edges: [
+          ["hipaa", "baa"],
+          ["hipaa", "policy"],
+          ["hipaa", "state"],
+          ["hipaa", "sop"],
+          ["hipaa", "vendor"]
+        ],
+        docs: [
+          { name: "BAA_Agreement.pdf", score: "92%", sev: "High Risk", cls: "sev-high", note: "Verify safeguard and breach-notification alignment." },
+          { name: "HIPAA_Policy.docx", score: "76%", sev: "Review", cls: "sev-mid", note: "Check internal access and policy wording." },
+          { name: "Vendor_Contract.pdf", score: "45%", sev: "Stable", cls: "sev-low", note: "Review downstream flow-down terms if needed." }
+        ]
+      },
+      uses_disclosures: {
+        score: "66%",
+        anchor: "HIPAA § 164.502",
+        alert: "Verify minimum-necessary and permitted use clauses across customer and subprocessor agreements.",
+        summary:
+          "Updates under § 164.502 affect permissible uses and disclosures across customer BAAs, SOPs, and subcontractor terms.",
+        nodes: [
+          { id: "hipaa", label: "§ 164.502", sub: "Uses & Disclosures", x: 320, y: 180, r: 34, color: "#7c5cff", desc: "HIPAA rule governing permissible uses, disclosures, and minimum necessary." },
+          { id: "baa", label: "Customer BAA", sub: "Agreement", x: 320, y: 74, r: 24, color: "#38bdf8", desc: "Customer agreement defining permitted operational uses." },
+          { id: "policy", label: "Data Policy", sub: "Policy", x: 472, y: 122, r: 24, color: "#22c55e", desc: "Policy governing data sharing and de-identification steps." },
+          { id: "state", label: "State Privacy", sub: "State Layer", x: 446, y: 274, r: 24, color: "#3b82f6", desc: "State rules evaluated alongside federal disclosure limits." },
+          { id: "sop", label: "PHI SOP", sub: "Workflow", x: 194, y: 274, r: 24, color: "#f59e0b", desc: "Operational procedure for routine disclosures." },
+          { id: "vendor", label: "Subcontractor", sub: "Vendor", x: 168, y: 122, r: 24, color: "#f59e0b", desc: "Subprocessor contract requiring matching use restrictions." }
+        ],
+        edges: [
+          ["hipaa", "baa"],
+          ["hipaa", "policy"],
+          ["hipaa", "state"],
+          ["hipaa", "sop"],
+          ["hipaa", "vendor"]
+        ],
+        docs: [
+          { name: "01_MHT_Customer_BAA.pdf", score: "84%", sev: "High Risk", cls: "sev-high", note: "Check permitted use and disclosure restrictions." },
+          { name: "02_MHT_PHI_Handling_SOP.pdf", score: "68%", sev: "Review", cls: "sev-mid", note: "Confirm routine workflow follows minimum necessary." },
+          { name: "04_MHT_Cloud_Subcontractor.pdf", score: "54%", sev: "Review", cls: "sev-mid", note: "Check downstream subprocessor obligations." }
+        ]
+      },
+      vendor_ai: {
+        score: "79%",
+        anchor: "§ 164.502 + § 164.312",
+        alert: "External AI or model clause changes require checking both disclosure limits and technical safeguards.",
+        summary:
+          "Modifying an AI governance or external model clause links directly to AI policy, BAAs, and cloud/vendor agreements.",
+        nodes: [
+          { id: "hipaa", label: "AI + HIPAA", sub: "Anchor Set", x: 320, y: 180, r: 34, color: "#7c5cff", desc: "Combined view across § 164.502 disclosures and § 164.312 safeguards." },
+          { id: "baa", label: "Customer BAA", sub: "Agreement", x: 320, y: 74, r: 24, color: "#38bdf8", desc: "Customer agreement governing external processing permissions." },
+          { id: "policy", label: "AI Governance", sub: "Policy", x: 472, y: 122, r: 24, color: "#22c55e", desc: "Internal AI policy covering external LLM/API usage." },
+          { id: "state", label: "State Law", sub: "State Layer", x: 446, y: 274, r: 24, color: "#3b82f6", desc: "State privacy rules on data sharing and notice." },
+          { id: "sop", label: "Review SOP", sub: "Workflow", x: 194, y: 274, r: 24, color: "#f59e0b", desc: "Checklist before enabling external tools on sensitive records." },
+          { id: "vendor", label: "Cloud Vendor", sub: "Vendor", x: 168, y: 122, r: 24, color: "#f59e0b", desc: "Vendor contract covering data retention and security controls." }
+        ],
+        edges: [
+          ["hipaa", "baa"],
+          ["hipaa", "policy"],
+          ["hipaa", "state"],
+          ["hipaa", "sop"],
+          ["hipaa", "vendor"]
+        ],
+        docs: [
+          { name: "05_MHT_AI_Governance_Policy.pdf", score: "89%", sev: "High Risk", cls: "sev-high", note: "Primary policy where AI/LLM clause change originates." },
+          { name: "01_MHT_Customer_BAA.pdf", score: "78%", sev: "High Risk", cls: "sev-high", note: "Verify whether customer agreement permits external AI tools." },
+          { name: "04_MHT_Cloud_Subcontractor.pdf", score: "71%", sev: "Review", cls: "sev-mid", note: "Confirm zero-retention and safeguard terms." }
+        ]
+      }
+    };
+
+    const TAB_HEADERS = {
+      upload: { title: "Upload Documents", sub: "Add agreements, policies, and regulatory files to begin analysis." },
+      dashboard: { title: "Compliance Dashboard", sub: "Overview of impact score, active anchor, and related documents." },
+      graph: { title: "Regulatory Impact Graph", sub: "Explore how regulatory changes affect your agreements, policies, and vendors." },
+      reports: { title: "Compliance Impact Reports", sub: "Summary of affected clauses, connected files, and next steps." },
+      settings: { title: "Session Settings", sub: "Optional session API configuration kept only in browser memory." }
+    };
+
+    let files = [
+      { name: "BAA_Agreement.pdf", size: "842 KB", status: "Ready" },
+      { name: "HIPAA_Policy.docx", size: "1.2 MB", status: "Ready" },
+      { name: "Vendor_Contract.pdf", size: "937 KB", status: "Ready" }
+    ];
+
+    let sessionKeyMemory = "";
+
+    function showPage(pageName) {
+      document.querySelectorAll(".page-view").forEach((el) => el.classList.remove("active"));
+      document.getElementById(`page-${pageName}`).classList.add("active");
+
+      document.querySelectorAll(".nav-link[data-page]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.page === pageName);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function jumpToSection(id) {
+      showPage("intro");
+      setTimeout(() => {
+        const target = document.getElementById(id);
+        if (target) target.scrollIntoView({ behavior: "smooth" });
+      }, 60);
+    }
+
+    function openTab(tabName) {
+      showPage("app");
+      document.querySelectorAll(".tab-pane").forEach((pane) => pane.classList.remove("active"));
+      document.getElementById(`tab-${tabName}`).classList.add("active");
+
+      document.querySelectorAll(".side-item").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.tab === tabName);
+      });
+
+      const meta = TAB_HEADERS[tabName];
+      document.getElementById("wsTitle").textContent = meta.title;
+      document.getElementById("wsSubtitle").textContent = meta.sub;
+    }
+
+    function renderFileList() {
+      document.getElementById("fileCount").textContent = String(files.length);
+      document.getElementById("fileRows").innerHTML = files
+        .map(
+          (f) => `
+          <div class="doc-item">
+            <span><strong>${escapeHtml(f.name)}</strong> <span style="color:var(--muted);">(${escapeHtml(f.size)})</span></span>
+            <span class="ready-label">✓ ${escapeHtml(f.status)}</span>
+          </div>`
+        )
+        .join("");
+    }
+
+    function onFileUpload(event) {
+      const picked = Array.from(event.target.files || []);
+      if (!picked.length) return;
+      files = picked.map((f) => ({
+        name: f.name,
+        size: `${Math.max(1, Math.round(f.size / 1024))} KB`,
+        status: "Ready"
+      }));
+      renderFileList();
+    }
+
+    function loadSampleFiles() {
+      files = [
+        { name: "01_MHT_Customer_BAA.pdf", size: "618 KB", status: "Ready" },
+        { name: "02_MHT_PHI_Handling_SOP.pdf", size: "490 KB", status: "Ready" },
+        { name: "05_MHT_AI_Governance_Policy.pdf", size: "530 KB", status: "Ready" }
+      ];
+      renderFileList();
+    }
+
+    function loadPreset(presetKey) {
+      const p = PRESETS[presetKey] || PRESETS.hipaa_core;
+
+      document.getElementById("dashScore").textContent = p.score;
+      document.getElementById("dashAnchor").textContent = p.anchor;
+      document.getElementById("dashCount").textContent = String(p.docs.length);
+      document.getElementById("graphScore").textContent = p.score;
+      document.getElementById("alertBox").textContent = p.alert;
+
+      document.getElementById("relatedDocsBody").innerHTML = p.docs
+        .map(
+          (d) => `
+          <tr>
+            <td>${escapeHtml(d.name)}</td>
+            <td>${escapeHtml(d.score)}</td>
+            <td><span class="badge-sev ${d.cls}">${escapeHtml(d.sev)}</span></td>
+            <td style="color:var(--muted);">${escapeHtml(d.note)}</td>
+          </tr>`
+        )
+        .join("");
+
+      const clauseText = document.getElementById("clauseChangeInput").value.trim();
+      document.getElementById("reportBody").innerHTML = `
+        <p>${escapeHtml(p.summary)}</p>
+        ${clauseText ? `<p style="margin-top:10px; color:var(--text);"><strong>Clause Note:</strong> ${escapeHtml(clauseText)}</p>` : ""}
+      `;
+
+      renderGraph();
+    }
+
+    function renderGraph() {
+      const presetKey = document.getElementById("presetSelect").value;
+      const p = PRESETS[presetKey] || PRESETS.hipaa_core;
+      const query = document.getElementById("nodeSearch").value.trim().toLowerCase();
+
+      const visibleNodes = query
+        ? p.nodes.filter(
+            (n) =>
+              n.label.toLowerCase().includes(query) ||
+              n.sub.toLowerCase().includes(query) ||
+              n.desc.toLowerCase().includes(query)
+          )
+        : p.nodes;
+
+      const visibleIds = new Set(visibleNodes.map((n) => n.id));
+      const nodeById = Object.fromEntries(p.nodes.map((n) => [n.id, n]));
+
+      const lines = p.edges
+        .filter(([a, b]) => visibleIds.has(a) && visibleIds.has(b))
+        .map(([a, b]) => {
+          const n1 = nodeById[a];
+          const n2 = nodeById[b];
+          return `<line x1="${n1.x}" y1="${n1.y}" x2="${n2.x}" y2="${n2.y}" stroke="rgba(165, 180, 252, 0.34)" stroke-width="2" />`;
+        })
+        .join("");
+
+      const circles = visibleNodes
+        .map(
+          (n) => `
+          <g style="cursor:pointer;" onclick="selectGraphNode('${n.id}')">
+            <circle cx="${n.x}" cy="${n.y}" r="${n.r}" fill="${n.color}" fill-opacity="0.24" stroke="${n.color}" stroke-width="2.5" />
+            <text x="${n.x}" y="${n.y + 4}" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="600">${escapeHtml(n.label)}</text>
+            <text x="${n.x}" y="${n.y + n.r + 15}" text-anchor="middle" fill="#cbd5e1" font-size="10">${escapeHtml(n.sub)}</text>
+          </g>`
+        )
+        .join("");
+
+      document.getElementById("graphSvg").innerHTML = lines + circles;
+    }
+
+    function selectGraphNode(nodeId) {
+      const presetKey = document.getElementById("presetSelect").value;
+      const p = PRESETS[presetKey] || PRESETS.hipaa_core;
+      const node = p.nodes.find((n) => n.id === nodeId);
+      if (!node) return;
+
+      document.getElementById("nodeDetailBox").innerHTML = `
+        <div class="insight-item"><strong>${escapeHtml(node.label)} (${escapeHtml(node.sub)}):</strong> ${escapeHtml(node.desc)}</div>
+      `;
+    }
+
+    async function runAnalysis() {
+      const presetKey = document.getElementById("presetSelect").value;
+      loadPreset(presetKey);
+
+      const p = PRESETS[presetKey] || PRESETS.hipaa_core;
+      const clauseNote = document.getElementById("clauseChangeInput").value.trim();
+      const key = document.getElementById("sessionApiKey").value.trim() || sessionKeyMemory;
+      const endpoint = document.getElementById("apiEndpoint").value.trim();
+      const model = document.getElementById("apiModel").value.trim();
+
+      if (!key || !endpoint || !model) {
+        openTab("reports");
+        return;
+      }
+
+      openTab("reports");
+      const reportEl = document.getElementById("reportBody");
+      reportEl.innerHTML = `<p>Running analysis with your session API key...</p>`;
+
+      try {
+        const response = await fetch(endpoint, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${key}`
+          },
+          body: JSON.stringify({
+            model,
+            messages: [
+              {
+                role: "system",
+                content: "You are a concise healthcare compliance impact assistant. Summarize affected documents and next steps."
+              },
+              {
+                role: "user",
+                content: `Anchor: ${p.anchor}\nSummary: ${p.summary}\nClause Change: ${clauseNote || "None specified"}`
+              }
+            ],
+            temperature: 0.2
+          })
+        });
+
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`);
+        }
+
+        const data = await response.json();
+        const text = data.choices?.[0]?.message?.content || "No response text returned.";
+        reportEl.innerHTML = `<div style="white-space:pre-wrap; color:var(--text);">${escapeHtml(text)}</div>`;
+      } catch (err) {
+        reportEl.innerHTML = `
+          <p>${escapeHtml(p.summary)}</p>
+          <p style="margin-top:8px; color:#fcd34d;">Could not reach external API (${escapeHtml(err.message)}). Showing local simulation report.</p>
+        `;
+      }
+    }
+
+    function saveSessionKey() {
+      sessionKeyMemory = document.getElementById("sessionApiKey").value.trim();
+      document.getElementById("sessionKeyStatus").textContent = sessionKeyMemory
+        ? "Session API key saved in memory for this tab only."
+        : "No key entered. Using local simulation.";
+    }
+
+    function clearSessionKey() {
+      sessionKeyMemory = "";
+      document.getElementById("sessionApiKey").value = "";
+      document.getElementById("sessionKeyStatus").textContent = "Session API key cleared.";
+    }
+
+    function escapeHtml(value) {
+      return String(value)
+        .replaceAll("&", "&amp;")
+        .replaceAll
