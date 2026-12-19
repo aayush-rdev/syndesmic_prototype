@@ -443,6 +443,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 10px;
+      flex-wrap: wrap;
       margin-bottom: 12px;
       font-weight: 600;
       font-size: 0.95rem;
@@ -476,6 +477,18 @@
       text-align: center;
       background: radial-gradient(circle at center, rgba(124, 92, 255, 0.18), rgba(10, 14, 36, 0.82));
       margin-bottom: 20px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .upload-drop h3 {
+      font-size: 1.08rem;
+      margin-bottom: 6px;
+    }
+
+    .upload-drop p {
+      color: var(--muted);
+      font-size: 0.86rem;
+      margin-bottom: 14px;
     }
 
     .doc-item {
@@ -750,9 +763,15 @@
 
         <!-- TAB: UPLOAD -->
         <div id="tab-upload" class="tab-pane">
-          <div class="upload-drop">
+          <div
+            id="dropZoneBox"
+            class="upload-drop"
+            ondragover="handleDragOver(event)"
+            ondragleave="handleDragLeave(event)"
+            ondrop="handleDropFiles(event)"
+          >
             <h3>Upload Multiple Files Per Company</h3>
-            <p>Choose a company profile, pick multiple files at once, and assign their tier.</p>
+            <p>Choose a company profile, pick multiple files at once (or drag and drop a batch here), and assign their tier.</p>
 
             <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
               <select id="companySelect" class="ws-select" onchange="renderStoredFiles()">
@@ -780,7 +799,6 @@
               type="file"
               id="multiFileInput"
               multiple
-              accept=".txt,.json,.md,.csv,.pdf,.docx"
               style="display:none;"
               onchange="handleMultiUpload(event)"
             />
@@ -795,7 +813,7 @@
               <span id="lastUploadSummary" style="color:var(--muted); font-size:0.82rem;">Ready for selection</span>
             </div>
             <div id="recentBatchList" class="detail-box">
-              Select multiple files above to add them to the chosen company's stored files.
+              Select or drop multiple files above to add them to the chosen company's stored files.
             </div>
           </div>
         </div>
@@ -901,7 +919,7 @@
             </div>
             <div class="kpi-box">
               <span>Mapped Nodes</span>
-              <strong id="dashNodeCount">9</strong>
+              <strong id="dashNodeCount">7</strong>
             </div>
           </div>
 
@@ -973,16 +991,13 @@
         summary:
           "Changing § 164.502 (Uses & Disclosures) affects state privacy consent alignment (Tier 2) and flags customer BAAs, AI governance, and disclosure SOPs (Tier 3).",
         nodes: [
-          // Tier 3 (Top)
           { id: "baa", tier: 3, label: "Customer BAA", sub: "01_MHT_BAA", x: 145, y: 62, w: 148, h: 44, fill: "#132a24", stroke: "#22c55e", desc: "Vendor BAA governing permitted PHI uses and downstream disclosures." },
           { id: "ai_pol", tier: 3, label: "AI Governance", sub: "05_MHT_AI_POL", x: 340, y: 62, w: 148, h: 44, fill: "#132a24", stroke: "#22c55e", desc: "Internal AI policy covering external model prompts and data retention." },
           { id: "sop_phi", tier: 3, label: "PHI Handling SOP", sub: "02_MHT_SOP", x: 535, y: 62, w: 148, h: 44, fill: "#132a24", stroke: "#22c55e", desc: "Staff workflow for handling and releasing patient records." },
 
-          // Tier 2 (Middle)
           { id: "mhmda_consent", tier: 2, label: "WA MHMDA Consent", sub: "RCW 19.373.030", x: 235, y: 192, w: 168, h: 44, fill: "#10253b", stroke: "#38bdf8", desc: "State consumer health consent and sharing rules bridging to HIPAA." },
           { id: "mhmda_policy", tier: 2, label: "State Privacy Rule", sub: "RCW 19.373.020", x: 455, y: 192, w: 168, h: 44, fill: "#10253b", stroke: "#38bdf8", desc: "State privacy disclosure obligations evaluated alongside federal rules." },
 
-          // Tier 1 (Bottom)
           { id: "hipaa_502", tier: 1, label: "§ 164.502", sub: "Uses & Disclosures", x: 245, y: 322, w: 175, h: 46, fill: "#231946", stroke: "#7c5cff", desc: "Federal HIPAA baseline governing permissible uses and disclosures of PHI." },
           { id: "hipaa_504", tier: 1, label: "§ 164.504", sub: "BAA Requirements", x: 465, y: 322, w: 175, h: 46, fill: "#231946", stroke: "#7c5cff", desc: "Federal baseline for required Business Associate Agreement terms." }
         ],
@@ -1088,402 +1103,3 @@
         localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
       } catch (e) {
         console.warn("Unable to save stored files:", e);
-      }
-    }
-
-    let fileStore = loadFileStore();
-
-    function showPage(page) {
-      document.querySelectorAll(".page-view").forEach((el) => el.classList.remove("active"));
-      document.getElementById(`page-${page}`).classList.add("active");
-      document.querySelectorAll(".nav-link[data-page]").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.page === page);
-      });
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function jumpToSection(id) {
-      showPage("intro");
-      setTimeout(() => {
-        const el = document.getElementById(id);
-        if (el) el.scrollIntoView({ behavior: "smooth" });
-      }, 60);
-    }
-
-    function openTab(tabName) {
-      showPage("app");
-      document.querySelectorAll(".tab-pane").forEach((pane) => pane.classList.remove("active"));
-      document.getElementById(`tab-${tabName}`).classList.add("active");
-      document.querySelectorAll(".side-item").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.tab === tabName);
-      });
-
-      const meta = TAB_META[tabName];
-      document.getElementById("wsTitle").textContent = meta.title;
-      document.getElementById("wsSubtitle").textContent = meta.sub;
-
-      if (tabName === "stored") {
-        const currentCompany = getSelectedCompany();
-        const filterSel = document.getElementById("storedCompanyFilter");
-        if (filterSel && Array.from(filterSel.options).some((o) => o.value === currentCompany)) {
-          filterSel.value = currentCompany;
-        }
-        renderStoredFiles();
-      }
-    }
-
-    function getSelectedCompany() {
-      const typed = document.getElementById("newCompanyInput")?.value.trim();
-      const sel = document.getElementById("companySelect");
-      return typed || (sel ? sel.value : "Meridian Health & Telecare");
-    }
-
-    function addCompany() {
-      const input = document.getElementById("newCompanyInput");
-      const name = input.value.trim();
-      if (!name) return;
-
-      for (const selId of ["companySelect", "storedCompanyFilter"]) {
-        const sel = document.getElementById(selId);
-        if (sel && !Array.from(sel.options).some((o) => o.value === name)) {
-          const opt = document.createElement("option");
-          opt.value = name;
-          opt.textContent = name;
-          sel.appendChild(opt);
-        }
-        if (sel) sel.value = name;
-      }
-
-      if (!fileStore[name]) {
-        fileStore[name] = [];
-        saveFileStore(fileStore);
-      }
-
-      input.value = "";
-      renderStoredFiles();
-    }
-
-    function syncCompanyFromStored(companyName) {
-      const sel = document.getElementById("companySelect");
-      if (sel && Array.from(sel.options).some((o) => o.value === companyName)) {
-        sel.value = companyName;
-      }
-      renderStoredFiles();
-    }
-
-    function triggerFileDialog() {
-      const input = document.getElementById("multiFileInput");
-      input.value = "";
-      input.click();
-    }
-
-    function handleMultiUpload(event) {
-      const picked = Array.from(event.target.files || []);
-      if (!picked.length) return;
-
-      const company = getSelectedCompany();
-      const tier = document.getElementById("uploadTierSelect").value;
-      if (!fileStore[company]) fileStore[company] = [];
-
-      lastBatch = [];
-      for (const file of picked) {
-        const record = {
-          name: file.name,
-          tier,
-          size: `${Math.max(1, Math.round(file.size / 1024))} KB`
-        };
-        const idx = fileStore[company].findIndex((item) => item.name === file.name);
-        if (idx >= 0) {
-          fileStore[company][idx] = record;
-        } else {
-          fileStore[company].push(record);
-        }
-        lastBatch.push(record);
-      }
-
-      saveFileStore(fileStore);
-      document.getElementById("lastUploadSummary").textContent =
-        `Added ${lastBatch.length} file(s) to ${company}`;
-      document.getElementById("recentBatchList").innerHTML = lastBatch
-        .map((r) => `<div>• <strong>${escapeHtml(r.name)}</strong> (${escapeHtml(r.tier)} · ${escapeHtml(r.size)})</div>`)
-        .join("");
-
-      renderStoredFiles();
-    }
-
-    function loadStarterSet() {
-      const company = getSelectedCompany();
-      fileStore[company] = [
-        { name: "01_MHT_Customer_BAA_ScribeHealth.txt", tier: "Tier 3 (Internal/Vendor)", size: "1 KB" },
-        { name: "02_MHT_Telehealth_Intake_SOP_042.txt", tier: "Tier 3 (Internal/Vendor)", size: "1 KB" },
-        { name: "03_MHT_Information_Security_Policy.txt", tier: "Tier 3 (Internal/Vendor)", size: "1 KB" },
-        { name: "04_MHT_Cloud_Subcontractor_BAA_Apex.txt", tier: "Tier 3 (Internal/Vendor)", size: "1 KB" },
-        { name: "05_MHT_AI_Governance_Policy_AIG_202.txt", tier: "Tier 3 (Internal/Vendor)", size: "1 KB" },
-        { name: "WA_MHMDA_RCW_19_373.txt", tier: "Tier 2 (State Law)", size: "4 KB" },
-        { name: "HIPAA_45_CFR_Part_164.txt", tier: "Tier 1 (Federal HIPAA)", size: "12 KB" }
-      ];
-      saveFileStore(fileStore);
-      renderStoredFiles();
-    }
-
-    function tierBadgeClass(tierLabel) {
-      if (tierLabel.includes("Tier 1")) return "t1";
-      if (tierLabel.includes("Tier 2")) return "t2";
-      return "t3";
-    }
-
-    function renderStoredFiles() {
-      const filterSel = document.getElementById("storedCompanyFilter");
-      const company = filterSel ? filterSel.value : getSelectedCompany();
-      const query = (document.getElementById("storedSearchInput")?.value || "").trim().toLowerCase();
-
-      const allItems = fileStore[company] || [];
-      const filtered = query
-        ? allItems.filter(
-            (f) => f.name.toLowerCase().includes(query) || f.tier.toLowerCase().includes(query)
-          )
-        : allItems;
-
-      document.getElementById("storedCompanyHeading").textContent = company;
-      document.getElementById("storedCount").textContent = String(filtered.length);
-
-      const container = document.getElementById("storedFilesContainer");
-      if (!filtered.length) {
-        container.innerHTML = `<p class="detail-box">No stored files match for ${escapeHtml(company)}.</p>`;
-        return;
-      }
-
-      container.innerHTML = filtered
-        .map((f) => {
-          const realIdx = allItems.findIndex((item) => item.name === f.name);
-          return `
-            <div class="doc-item">
-              <div>
-                <span class="tier-pill ${tierBadgeClass(f.tier)}">${escapeHtml(f.tier)}</span>
-                <strong>${escapeHtml(f.name)}</strong>
-                <span style="color:var(--muted);">(${escapeHtml(f.size)})</span>
-              </div>
-              <div style="display:flex; gap:10px; align-items:center;">
-                <span class="ready-label">✓ Saved</span>
-                <button
-                  type="button"
-                  class="btn-ghost"
-                  style="padding:4px 9px; font-size:0.75rem;"
-                  onclick="deleteStoredFile('${escapeJs(company)}', ${realIdx})"
-                >Delete</button>
-              </div>
-            </div>`;
-        })
-        .join("");
-    }
-
-    function deleteStoredFile(company, index) {
-      if (index < 0 || !fileStore[company]) return;
-      fileStore[company].splice(index, 1);
-      saveFileStore(fileStore);
-      renderStoredFiles();
-    }
-
-    function clearStoredCompany() {
-      const filterSel = document.getElementById("storedCompanyFilter");
-      const company = filterSel ? filterSel.value : getSelectedCompany();
-      fileStore[company] = [];
-      saveFileStore(fileStore);
-      renderStoredFiles();
-    }
-
-    function applyScenario(key) {
-      const s = SCENARIOS[key] || SCENARIOS.sec164_502;
-      document.getElementById("graphImpactScore").textContent = s.score;
-      document.getElementById("graphImpactCaption").textContent = s.caption;
-      document.getElementById("dashAnchor").textContent = s.anchor;
-      document.getElementById("dashScore").textContent = s.score;
-      document.getElementById("dashNodeCount").textContent = String(s.nodes.length);
-
-      const nodeById = Object.fromEntries(s.nodes.map((n) => [n.id, n]));
-      document.getElementById("linksTableBody").innerHTML = s.edges
-        .map((e) => {
-          const a = nodeById[e.from];
-          const b = nodeById[e.to];
-          return `
-            <tr>
-              <td>${escapeHtml(a.label)}</td>
-              <td>${escapeHtml(b.label)}</td>
-              <td>Tier ${a.tier} → Tier ${b.tier}</td>
-              <td style="color:var(--muted);">${escapeHtml(e.rel)}</td>
-            </tr>`;
-        })
-        .join("");
-
-      const override = document.getElementById("clauseOverrideInput").value.trim();
-      document.getElementById("reportContainer").innerHTML = `
-        <p>${escapeHtml(s.summary)}</p>
-        ${override ? `<p style="margin-top:10px; color:var(--text);"><strong>Simulated Clause Change:</strong> ${escapeHtml(override)}</p>` : ""}
-      `;
-
-      renderLayeredGraph();
-    }
-
-    function renderLayeredGraph() {
-      const key = document.getElementById("scenarioSelect").value;
-      const s = SCENARIOS[key] || SCENARIOS.sec164_502;
-      const q = (document.getElementById("graphSearch")?.value || "").trim().toLowerCase();
-
-      const lanes = [
-        { y: 18, h: 108, label: "TIER 3 · INTERNAL & VENDOR AGREEMENTS", stroke: "rgba(34, 197, 94, 0.25)", fill: "rgba(34, 197, 94, 0.04)", labelColor: "#86efac" },
-        { y: 148, h: 108, label: "TIER 2 · STATE HEALTH LAW LAYER", stroke: "rgba(56, 189, 248, 0.25)", fill: "rgba(56, 189, 248, 0.04)", labelColor: "#7dd3fc" },
-        { y: 278, h: 112, label: "TIER 1 · FEDERAL HIPAA BASE LAYER", stroke: "rgba(124, 92, 255, 0.3)", fill: "rgba(124, 92, 255, 0.05)", labelColor: "#c4b5fd" }
-      ];
-
-      const laneSvg = lanes
-        .map(
-          (l) => `
-          <rect x="14" y="${l.y}" width="652" height="${l.h}" rx="10" fill="${l.fill}" stroke="${l.stroke}" />
-          <text x="26" y="${l.y + 18}" fill="${l.labelColor}" font-size="10" font-weight="700" letter-spacing="0.6">${l.label}</text>`
-        )
-        .join("");
-
-      const visibleNodes = q
-        ? s.nodes.filter(
-            (n) =>
-              n.label.toLowerCase().includes(q) ||
-              n.sub.toLowerCase().includes(q) ||
-              n.desc.toLowerCase().includes(q)
-          )
-        : s.nodes;
-
-      const visibleSet = new Set(visibleNodes.map((n) => n.id));
-      const map = Object.fromEntries(s.nodes.map((n) => [n.id, n]));
-
-      const edgeSvg = s.edges
-        .filter((e) => visibleSet.has(e.from) && visibleSet.has(e.to))
-        .map((e) => {
-          const a = map[e.from];
-          const b = map[e.to];
-          const y1 = a.y + a.h / 2;
-          const y2 = b.y - b.h / 2;
-          return `<line x1="${a.x}" y1="${y1}" x2="${b.x}" y2="${y2}" stroke="rgba(180, 192, 255, 0.34)" stroke-width="1.8" />`;
-        })
-        .join("");
-
-      const nodeSvg = visibleNodes
-        .map((n) => {
-          const rx = n.x - n.w / 2;
-          const ry = n.y - n.h / 2 + 6;
-          return `
-            <g style="cursor:pointer;" onclick="selectNode('${n.id}')">
-              <rect x="${rx}" y="${ry}" width="${n.w}" height="${n.h}" rx="9" fill="${n.fill}" stroke="${n.stroke}" stroke-width="1.8" />
-              <text x="${n.x}" y="${ry + 19}" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="700">${escapeHtml(n.label)}</text>
-              <text x="${n.x}" y="${ry + 34}" text-anchor="middle" fill="#cbd5e1" font-size="9.5">${escapeHtml(n.sub)}</text>
-            </g>`;
-        })
-        .join("");
-
-      document.getElementById("layeredSvg").innerHTML = laneSvg + edgeSvg + nodeSvg;
-    }
-
-    function selectNode(nodeId) {
-      const key = document.getElementById("scenarioSelect").value;
-      const s = SCENARIOS[key] || SCENARIOS.sec164_502;
-      const node = s.nodes.find((n) => n.id === nodeId);
-      if (!node) return;
-
-      const linked = s.edges
-        .filter((e) => e.from === node.id || e.to === node.id)
-        .map((e) => {
-          const otherId = e.from === node.id ? e.to : e.from;
-          const other = s.nodes.find((x) => x.id === otherId);
-          return `${other.label} (Tier ${other.tier}): ${e.rel}`;
-        });
-
-      document.getElementById("selectedNodeInfo").innerHTML = `
-        <strong>${escapeHtml(node.label)} · Tier ${node.tier}</strong>
-        <p style="margin-top:6px;">${escapeHtml(node.desc)}</p>
-        ${
-          linked.length
-            ? `<ul style="margin-top:8px; padding-left:16px; color:var(--text);">${linked.map((x) => `<li>${escapeHtml(x)}</li>`).join("")}</ul>`
-            : ""
-        }
-      `;
-    }
-
-    async function runAnalysis() {
-      const key = document.getElementById("scenarioSelect").value;
-      applyScenario(key);
-      openTab("reports");
-
-      const s = SCENARIOS[key] || SCENARIOS.sec164_502;
-      const override = document.getElementById("clauseOverrideInput").value.trim();
-      const apiKey = document.getElementById("sessionKeyInput").value.trim() || sessionKeyMemory;
-      const endpoint = document.getElementById("apiEndpointInput").value.trim();
-      const model = document.getElementById("apiModelInput").value.trim();
-
-      if (!apiKey || !endpoint || !model) return;
-
-      const reportEl = document.getElementById("reportContainer");
-      reportEl.innerHTML = `<p>Running analysis with your session API key...</p>`;
-
-      try {
-        const res = await fetch(endpoint, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${apiKey}`
-          },
-          body: JSON.stringify({
-            model,
-            messages: [
-              {
-                role: "system",
-                content: "You are a concise healthcare compliance assistant explaining impacts across Tier 1 (Federal HIPAA), Tier 2 (State Law), and Tier 3 (Internal/Vendor)."
-              },
-              {
-                role: "user",
-                content: `Anchor: ${s.anchor}\nSummary: ${s.summary}\nClause Change: ${override || "None"}`
-              }
-            ],
-            temperature: 0.2
-          })
-        });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const json = await res.json();
-        const out = json.choices?.[0]?.message?.content || "No response returned.";
-        reportEl.innerHTML = `<div style="white-space:pre-wrap; color:var(--text);">${escapeHtml(out)}</div>`;
-      } catch (err) {
-        reportEl.innerHTML = `
-          <p>${escapeHtml(s.summary)}</p>
-          <p style="margin-top:8px; color:#fcd34d;">Session API call skipped or failed (${escapeHtml(err.message)}). Showing local three-tier summary.</p>
-        `;
-      }
-    }
-
-    function saveSessionKey() {
-      sessionKeyMemory = document.getElementById("sessionKeyInput").value.trim();
-      document.getElementById("sessionKeyStatus").textContent = sessionKeyMemory
-        ? "Session API key stored in memory for this browser tab only."
-        : "No key entered. Using local simulation.";
-    }
-
-    function clearSessionKey() {
-      sessionKeyMemory = "";
-      document.getElementById("sessionKeyInput").value = "";
-      document.getElementById("sessionKeyStatus").textContent = "Session API key cleared.";
-    }
-
-    function escapeHtml(val) {
-      return String(val)
-        .replaceAll("&", "&amp;")
-        .replaceAll("<", "&lt;")
-        .replaceAll(">", "&gt;")
-        .replaceAll('"', "&quot;");
-    }
-
-    function escapeJs(val) {
-      return String(val).replaceAll("\\", "\\\\").replaceAll("'", "\\'");
-    }
-
-    renderStoredFiles();
-    applyScenario("sec164_502");
-  </script>
-</body>
-</html>
