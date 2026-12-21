@@ -3,21 +3,35 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Syndesmic — Anchor Ring Graph &amp; PDF Compliance Explorer</title>
+  <title>Syndesmic — Compliance Impact & Graph Analysis</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <style>
     :root {
-      --bg: #08111e;
-      --panel: #0e1b2e;
-      --panel-2: #122238;
-      --border: #1e3554;
-      --text: #e6eef8;
-      --muted: #93a9c4;
-      --accent: #38bdf8;
-      --accent-soft: rgba(56, 189, 248, 0.14);
-      --ok: #34d399;
-      --warn: #fbbf24;
-      --alert: #f87171;
+      --bg-app: #090d16;
+      --bg-panel: #0f1624;
+      --bg-card: #151f32;
+      --bg-card-hover: #1b2840;
+      --bg-input: #0b111d;
+      --border: #24324d;
+      --border-strong: #354a70;
+      --text-main: #eef3fb;
+      --text-muted: #93a4c3;
+      --text-dim: #667796;
+      --accent: #3b82f6;
+      --accent-soft: rgba(59, 130, 246, 0.16);
+      --anchor-color: #f59e0b;
+      --anchor-soft: rgba(245, 158, 11, 0.16);
+      --affected-color: #10b981;
+      --affected-soft: rgba(16, 185, 129, 0.16);
+      --sev-high: #ef4444;
+      --sev-high-bg: rgba(239, 68, 68, 0.15);
+      --sev-med: #f59e0b;
+      --sev-med-bg: rgba(245, 158, 11, 0.15);
+      --sev-low: #38bdf8;
+      --sev-low-bg: rgba(56, 189, 248, 0.15);
+      --radius: 10px;
+      --font-sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
 
     * {
@@ -27,497 +41,813 @@
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
+      font-family: var(--font-sans);
+      background: var(--bg-app);
+      color: var(--text-main);
       min-height: 100vh;
+      line-height: 1.45;
     }
 
+    /* Top Header */
     .topbar {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 14px 24px;
-      background: var(--panel);
+      gap: 16px;
+      padding: 12px 20px;
+      background: var(--bg-panel);
       border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 30;
     }
 
     .brand {
       display: flex;
       align-items: center;
       gap: 10px;
+    }
+
+    .brand-logo {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #3b82f6, #10b981);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 14px;
+      color: #06101e;
+    }
+
+    .brand-title {
       font-weight: 700;
       font-size: 16px;
+      letter-spacing: -0.01em;
     }
 
-    .brand-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 12px var(--accent);
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-muted);
     }
 
-    .nav-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
+    .analysis-badge {
+      font-size: 12px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      color: #93c5fd;
+      white-space: nowrap;
     }
 
-    .nav-btn,
-    .btn {
-      background: var(--panel-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 8px 14px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: border-color 0.15s, background 0.15s;
-    }
-
-    .nav-btn:hover,
-    .btn:hover {
-      border-color: var(--accent);
-    }
-
-    .nav-btn.active,
-    .btn.primary {
-      background: var(--accent);
-      color: #05101d;
-      border-color: var(--accent);
-    }
-
-    .app-shell {
+    /* Main Workspace Layout */
+    .workspace {
       display: grid;
-      grid-template-columns: minmax(340px, 420px) minmax(0, 1fr);
-      min-height: calc(100vh - 59px);
+      grid-template-columns: 390px 1fr;
+      gap: 16px;
+      padding: 16px 20px 28px;
+      max-width: 1680px;
+      margin: 0 auto;
     }
 
-    @media (max-width: 980px) {
-      .app-shell {
+    @media (max-width: 1120px) {
+      .workspace {
         grid-template-columns: 1fr;
       }
     }
 
-    .sidebar {
-      background: var(--panel);
-      border-right: 1px solid var(--border);
-      padding: 20px;
+    /* Left Panel Workflow */
+    .left-panel {
       display: flex;
       flex-direction: column;
-      gap: 16px;
-      overflow-y: auto;
+      gap: 12px;
     }
 
-    .section-box {
-      background: var(--bg);
+    .step-card {
+      background: var(--bg-panel);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: var(--radius);
       padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
     }
 
-    .section-title {
-      font-size: 11px;
+    .step-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(59, 130, 246, 0.45);
+      color: #93c5fd;
+      font-size: 12px;
       font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 1.2px;
-      color: var(--accent);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .step-title {
+      font-size: 13px;
+      font-weight: 650;
+      color: var(--text-main);
     }
 
     label {
       display: block;
-      font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 4px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-bottom: 5px;
     }
 
     select,
     textarea,
-    input[type="text"],
-    input[type="password"] {
+    input[type="text"] {
       width: 100%;
-      background: var(--panel);
-      color: var(--text);
+      background: var(--bg-input);
+      color: var(--text-main);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 9px 11px;
+      padding: 8px 10px;
       font-family: inherit;
-      font-size: 13px;
+      font-size: 12.5px;
+      outline: none;
+      transition: border-color 0.15s ease;
     }
 
     select:focus,
     textarea:focus,
-    input:focus {
-      outline: none;
+    input[type="text"]:focus {
       border-color: var(--accent);
     }
 
     textarea {
-      min-height: 110px;
+      min-height: 88px;
       resize: vertical;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      line-height: 1.45;
     }
 
-    .action-row {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 8px;
-    }
-
-    .dropzone {
-      border: 1px dashed var(--border);
+    .upload-box {
+      border: 1px dashed var(--border-strong);
+      background: var(--bg-input);
       border-radius: 8px;
-      padding: 14px 12px;
+      padding: 12px;
       text-align: center;
-      font-size: 12px;
-      color: var(--muted);
-      background: rgba(14, 27, 46, 0.55);
       cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
     }
 
-    .dropzone.dragover {
+    .upload-box:hover,
+    .upload-box.dragover {
       border-color: var(--accent);
-      background: var(--accent-soft);
-      color: var(--text);
+      background: rgba(59, 130, 246, 0.08);
     }
 
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+    .upload-box p {
       font-size: 12px;
-      font-weight: 600;
-      padding: 6px 10px;
-      border-radius: 999px;
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      width: fit-content;
+      color: var(--text-muted);
     }
 
-    .status-pill.ok {
-      color: var(--ok);
-      border-color: rgba(52, 211, 153, 0.35);
+    .upload-box span {
+      font-size: 11px;
+      color: var(--text-dim);
+      display: block;
+      margin-top: 3px;
     }
 
-    .status-pill.warn {
-      color: var(--warn);
-      border-color: rgba(251, 191, 36, 0.35);
-    }
-
-    .workspace {
-      padding: 20px;
+    .uploaded-list {
+      margin-top: 8px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 6px;
+      max-height: 120px;
       overflow-y: auto;
     }
 
-    .metrics-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 12px;
-    }
-
-    .metric-card {
-      background: var(--panel);
+    .uploaded-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 13px 15px;
+      border-radius: 6px;
+      padding: 5px 8px;
+      font-size: 11.5px;
     }
 
-    .metric-card small {
-      display: block;
-      font-size: 12px;
-      color: var(--muted);
+    .uploaded-item-name {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      color: var(--text-main);
     }
 
-    .metric-card strong {
-      font-size: 16px;
-      color: var(--accent);
-      word-break: break-word;
+    .uploaded-item-meta {
+      color: var(--text-dim);
+      font-size: 10.5px;
+      white-space: nowrap;
     }
 
-    .graph-card {
-      background: var(--panel);
+    .btn-primary {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: none;
+      background: linear-gradient(135deg, #2563eb, #3b82f6);
+      color: #ffffff;
+      font-weight: 650;
+      font-size: 13px;
+      cursor: pointer;
+      transition: filter 0.15s ease, transform 0.08s ease;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.08);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.99);
+    }
+
+    .btn-secondary {
+      padding: 6px 10px;
+      border-radius: 7px;
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px;
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: 11.5px;
+      font-weight: 550;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-strong);
+    }
+
+    /* Right Column: Graph + Inspector + Report */
+    .right-col {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 16px;
+      min-width: 0;
     }
 
-    .graph-top {
+    .graph-section {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .graph-toolbar {
       display: flex;
       flex-wrap: wrap;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
       gap: 10px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(15, 22, 36, 0.92);
     }
 
-    .graph-top h2 {
-      font-size: 16px;
+    .graph-title-group h2 {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .graph-title-group p {
+      font-size: 11.5px;
+      color: var(--text-muted);
     }
 
     .legend {
       display: flex;
       flex-wrap: wrap;
-      gap: 14px;
-      font-size: 12px;
-      color: var(--muted);
+      align-items: center;
+      gap: 12px;
+      font-size: 11.5px;
+      color: var(--text-muted);
     }
 
     .legend-item {
-      display: inline-flex;
+      display: flex;
       align-items: center;
       gap: 6px;
     }
 
-    .swatch {
-      width: 10px;
-      height: 10px;
+    .dot-doc {
+      width: 11px;
+      height: 11px;
       border-radius: 50%;
-      display: inline-block;
+      background: #3b82f6;
+      border: 2px solid #93c5fd;
+    }
+
+    .dot-anchor {
+      width: 12px;
+      height: 12px;
+      transform: rotate(45deg);
+      background: #f59e0b;
+      border: 2px solid #fde68a;
+    }
+
+    .dot-affected {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #10b981;
+      border: 2px solid #a7f3d0;
+      box-shadow: 0 0 8px rgba(16, 185, 129, 0.7);
+    }
+
+    .graph-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
 
     .canvas-wrap {
       position: relative;
-      background: #05080f;
-      border: 1px solid var(--border);
-      border-radius: 10px;
+      height: 430px;
+      background:
+        radial-gradient(circle at 50% 45%, rgba(59, 130, 246, 0.08), transparent 60%),
+        repeating-linear-gradient(0deg, rgba(148, 163, 184, 0.04) 0 1px, transparent 1px 28px),
+        repeating-linear-gradient(90deg, rgba(148, 163, 184, 0.04) 0 1px, transparent 1px 28px),
+        #070b12;
       overflow: hidden;
-      min-height: 410px;
+      user-select: none;
     }
 
-    canvas#ringGraph {
-      display: block;
+    svg#graphSvg {
       width: 100%;
-      height: 410px;
+      height: 100%;
+      display: block;
+      cursor: grab;
+    }
+
+    svg#graphSvg.panning {
+      cursor: grabbing;
+    }
+
+    .node-group {
       cursor: pointer;
     }
 
-    .lower-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 14px;
+    .node-label {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 600;
+      fill: #f1f5f9;
+      pointer-events: none;
+      text-anchor: middle;
     }
 
-    .panel-card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+    .node-sublabel {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      fill: #94a3b8;
+      pointer-events: none;
+      text-anchor: middle;
     }
 
-    .panel-card h3 {
-      font-size: 14px;
-      color: var(--accent);
+    .edge-line {
+      fill: none;
+      stroke: #475569;
+      stroke-width: 1.6;
+      opacity: 0.75;
     }
 
-    .doc-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+    .edge-line.highlighted {
+      stroke: #10b981;
+      stroke-width: 2.5;
+      opacity: 1;
     }
 
-    .doc-item {
-      background: var(--bg);
-      border: 1px solid var(--border);
+    .edge-line.anchor-edge {
+      stroke: #f59e0b;
+      stroke-width: 2;
+      stroke-dasharray: 4 3;
+    }
+
+    /* Hover Tooltip */
+    .tooltip {
+      position: fixed;
+      pointer-events: none;
+      z-index: 60;
+      background: rgba(11, 17, 29, 0.96);
+      border: 1px solid var(--border-strong);
       border-radius: 8px;
-      padding: 10px 12px;
-      font-size: 13px;
+      padding: 8px 11px;
+      max-width: 300px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.55);
+      opacity: 0;
+      transition: opacity 0.12s ease;
     }
 
-    .doc-item strong {
-      display: block;
-      color: var(--text);
+    .tooltip.visible {
+      opacity: 1;
+    }
+
+    .tooltip-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-main);
       margin-bottom: 2px;
     }
 
-    .doc-item span {
-      color: var(--muted);
-      font-size: 12px;
+    .tooltip-meta {
+      font-size: 10.5px;
+      color: #93c5fd;
+      font-family: var(--font-mono);
     }
 
-    .report-box {
-      background: var(--bg);
+    .tooltip-desc {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Node Details Drawer / Bar */
+    .details-bar {
+      padding: 12px 16px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-card);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .details-content {
+      max-width: 820px;
+    }
+
+    .details-title {
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .pill {
+      font-size: 10.5px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-family: var(--font-mono);
+    }
+
+    .pill-anchor {
+      background: var(--anchor-soft);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.4);
+    }
+
+    .pill-affected {
+      background: var(--affected-soft);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.45);
+    }
+
+    .pill-doc {
+      background: var(--accent-soft);
+      color: #93c5fd;
+      border: 1px solid rgba(59, 130, 246, 0.4);
+    }
+
+    .details-excerpt {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 7px 10px;
+      margin-top: 6px;
+    }
+
+    /* Compliance Report Section */
+    .report-section {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+
+    .report-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .report-header h2 {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .disclaimer-box {
+      background: rgba(245, 158, 11, 0.08);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-left: 4px solid var(--anchor-color);
+      border-radius: 8px;
+      padding: 11px 14px;
+      margin-bottom: 14px;
+      font-size: 12px;
+      color: #fde68a;
+    }
+
+    .disclaimer-box strong {
+      color: #ffffff;
+    }
+
+    .report-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 14px;
-      font-size: 13px;
-      color: var(--muted);
-      white-space: pre-wrap;
+      padding: 10px 12px;
     }
 
-    .hidden {
-      display: none !important;
+    .stat-label {
+      font-size: 11px;
+      color: var(--text-muted);
     }
 
-    .stored-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
+    .stat-val {
+      font-size: 16px;
+      font-weight: 700;
+      margin-top: 2px;
     }
 
-    .stored-table th,
-    .stored-table td {
-      text-align: left;
-      padding: 10px;
-      border-bottom: 1px solid var(--border);
+    .impact-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
 
-    .stored-table th {
-      color: var(--muted);
+    .impact-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--affected-color);
+      border-radius: 8px;
+      padding: 13px 15px;
+    }
+
+    .impact-card-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .impact-doc-name {
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    .sev-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .sev-High {
+      background: var(--sev-high-bg);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.45);
+    }
+
+    .sev-Medium {
+      background: var(--sev-med-bg);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+    }
+
+    .sev-Low {
+      background: var(--sev-low-bg);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+    }
+
+    .impact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 10px;
       font-size: 12px;
+    }
+
+    .impact-field-label {
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-dim);
+      margin-bottom: 2px;
+      font-weight: 650;
+    }
+
+    .impact-field-val {
+      color: var(--text-main);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 24px;
+      color: var(--text-muted);
+      font-size: 12.5px;
+      background: var(--bg-card);
+      border: 1px dashed var(--border);
+      border-radius: 8px;
     }
   </style>
 </head>
 <body>
   <header class="topbar">
     <div class="brand">
-      <span class="brand-dot"></span>
-      <span>Syndesmic — Anchor Ring Graph &amp; PDF Uploader</span>
+      <div class="brand-logo">S</div>
+      <div>
+        <div class="brand-title">Syndesmic</div>
+        <div class="brand-sub">Regulatory &amp; Clause Dependency Impact Analyzer</div>
+      </div>
     </div>
-    <nav class="nav-tabs" aria-label="Views">
-      <button class="nav-btn active" id="tab-explorer" type="button">Explorer</button>
-      <button class="nav-btn" id="tab-files" type="button">Stored Files (<span id="stored-count">0</span>)</button>
-      <button class="nav-btn" id="tab-settings" type="button">Settings</button>
-    </nav>
+    <div class="analysis-badge">Decision-Support Analysis Tool • Not Legal Advice</div>
   </header>
 
-  <main class="app-shell" id="view-explorer">
-    <aside class="sidebar">
-      <div class="section-box">
-        <div class="section-title">1. Internal Document &amp; Anchor</div>
-        <div>
-          <label for="doc-select">Changed Internal Document</label>
-          <select id="doc-select"></select>
+  <main class="workspace">
+    <!-- B. LEFT-HAND PANEL: NUMBERED 1-5 WORKFLOW -->
+    <aside class="left-panel">
+      <!-- Step 1 -->
+      <section class="step-card">
+        <div class="step-header">
+          <span class="step-num">1</span>
+          <span class="step-title">Select Changed Document</span>
         </div>
-        <div>
-          <label for="anchor-select">Linked HIPAA Anchor</label>
-          <select id="anchor-select">
-            <option value="HIPAA § 164.502">HIPAA § 164.502 (Uses &amp; Disclosures)</option>
-            <option value="HIPAA § 164.312">HIPAA § 164.312 (Technical Safeguards)</option>
-          </select>
-        </div>
-      </div>
+        <label for="changedDocSelect">Internal policy, BAA, or vendor agreement modified</label>
+        <select id="changedDocSelect"></select>
+      </section>
 
-      <div class="section-box">
-        <div class="section-title">2. Clause / Policy Text</div>
-        <div>
-          <label for="clause-input">Paste or Edit Clause Text</label>
-          <textarea id="clause-input" placeholder="Paste a contract clause or uploaded PDF text..."></textarea>
+      <!-- Step 2 -->
+      <section class="step-card">
+        <div class="step-header">
+          <span class="step-num">2</span>
+          <span class="step-title">Select Regulatory Anchor</span>
         </div>
-        <div class="action-row">
-          <button class="btn primary" id="run-btn" type="button">Trace Blast Radius</button>
-          <button class="btn" id="reset-btn" type="button">Reset</button>
-        </div>
-        <div id="status-badge" class="status-pill ok">Ready — PDF &amp; Multi-File Enabled</div>
-      </div>
+        <label for="anchorSelect">Primary HIPAA anchor governing the impact trace</label>
+        <select id="anchorSelect"></select>
+      </section>
 
-      <div class="section-box">
-        <div class="section-title">3. Upload PDF, TXT, MD, or JSON</div>
-        <div class="dropzone" id="dropzone" tabindex="0">
-          Drop <strong>.pdf</strong>, <strong>.txt</strong>, <strong>.md</strong>, or <strong>.json</strong> files here, or click to choose multiple files.
-          <input type="file" id="file-input" accept=".pdf,.txt,.md,.json,application/pdf" multiple hidden />
+      <!-- Step 3 -->
+      <section class="step-card">
+        <div class="step-header">
+          <span class="step-num">3</span>
+          <span class="step-title">Review or Edit Relevant Clause</span>
         </div>
-      </div>
+        <label for="clauseTitleInput">Clause / Section Reference</label>
+        <input type="text" id="clauseTitleInput" style="margin-bottom: 8px;" />
+        <label for="clauseEditor">Proposed or revised clause text</label>
+        <textarea id="clauseEditor"></textarea>
+      </section>
+
+      <!-- Step 4 -->
+      <section class="step-card">
+        <div class="step-header">
+          <span class="step-num">4</span>
+          <span class="step-title">Upload Supporting Documents</span>
+        </div>
+        <div id="dropZone" class="upload-box" tabindex="0" role="button" aria-label="Upload supporting documents">
+          <p><strong>Click to upload</strong> or drag &amp; drop files here</p>
+          <span>Supports .pdf, .txt, .md, .json (extracted locally in browser)</span>
+          <input type="file" id="fileInput" accept=".pdf,.txt,.md,.json" multiple hidden />
+        </div>
+        <div id="uploadedList" class="uploaded-list"></div>
+      </section>
+
+      <!-- Step 5 -->
+      <section class="step-card">
+        <div class="step-header">
+          <span class="step-num">5</span>
+          <span class="step-title">Run Impact Analysis</span>
+        </div>
+        <button id="runAnalysisBtn" class="btn-primary">Run Impact Analysis</button>
+      </section>
     </aside>
 
-    <section class="workspace">
-      <div class="metrics-grid">
-        <div class="metric-card">
-          <small>Changed Internal Doc</small>
-          <strong id="metric-source">—</strong>
-        </div>
-        <div class="metric-card">
-          <small>Shared Anchor</small>
-          <strong id="metric-anchor">—</strong>
-        </div>
-        <div class="metric-card">
-          <small>Affected Internal Docs</small>
-          <strong id="metric-affected">0</strong>
-        </div>
-        <div class="metric-card">
-          <small>Stored Custom Docs</small>
-          <strong id="metric-stored">0</strong>
-        </div>
-      </div>
-
-      <div class="graph-card">
-        <div class="graph-top">
-          <h2>Concentric Anchor Ring Graph (Affected Internal Docs Only)</h2>
+    <!-- RIGHT COLUMN: GRAPH + DETAILS INSPECTOR + COMPLIANCE REPORT -->
+    <div class="right-col">
+      <!-- A. INTERACTIVE GRAPH -->
+      <section class="graph-section">
+        <div class="graph-toolbar">
+          <div class="graph-title-group">
+            <h2>Dependency &amp; Impact Graph</h2>
+            <p>Hover for full title • Click any node for details • Drag canvas to pan • Scroll or buttons to zoom</p>
+          </div>
           <div class="legend">
-            <span class="legend-item"><span class="swatch" style="background:#f87171;"></span>Changed Internal Doc</span>
-            <span class="legend-item"><span class="swatch" style="background:#a855f7;"></span>HIPAA Anchor</span>
-            <span class="legend-item"><span class="swatch" style="background:#34d399;"></span>Affected Internal Doc</span>
-            <span class="legend-item"><span class="swatch" style="background:#475569;"></span>Other Internal Doc</span>
+            <span class="legend-item"><i class="dot-anchor"></i> HIPAA Anchor</span>
+            <span class="legend-item"><i class="dot-doc"></i> Document</span>
+            <span class="legend-item"><i class="dot-affected"></i> Potentially Affected</span>
+          </div>
+          <div class="graph-controls">
+            <button id="zoomInBtn" class="btn-secondary" title="Zoom In">+</button>
+            <button id="zoomOutBtn" class="btn-secondary" title="Zoom Out">−</button>
+            <button id="resetViewBtn" class="btn-secondary" title="Reset Zoom &amp; Pan">Reset View</button>
           </div>
         </div>
+
         <div class="canvas-wrap">
-          <canvas id="ringGraph" width="900" height="410"></canvas>
+          <svg id="graphSvg" viewBox="0 0 920 430" aria-label="Document dependency graph">
+            <defs>
+              <marker id="arrowNormal" viewBox="0 0 10 10" refX="22" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b" />
+              </marker>
+              <marker id="arrowAffected" viewBox="0 0 10 10" refX="22" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981" />
+              </marker>
+              <marker id="arrowAnchor" viewBox="0 0 10 10" refX="22" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b" />
+              </marker>
+              <filter id="affectedGlow" x="-40%" y="-40%" width="180%" height="180%">
+                <feGaussianBlur stdDeviation="5" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+            <g id="viewportGroup">
+              <g id="edgesLayer"></g>
+              <g id="nodesLayer"></g>
+            </g>
+          </svg>
         </div>
-      </div>
 
-      <div class="lower-grid">
-        <div class="panel-card">
-          <h3>Affected Internal Documents Only</h3>
-          <ul class="doc-list" id="affected-list"></ul>
+        <!-- Clicked Node Details Bar -->
+        <div id="nodeDetailsBar" class="details-bar">
+          <div class="details-content">
+            <div class="details-title">
+              <span id="detailName">Click any node in the graph to inspect document details</span>
+              <span id="detailBadge" class="pill pill-doc" style="display:none;"></span>
+            </div>
+            <div id="detailMeta" style="font-size:11.5px; color:var(--text-muted);">
+              Shows clause references, regulatory ties, and potential impact status for the selected node.
+            </div>
+            <div id="detailExcerpt" class="details-excerpt" style="display:none;"></div>
+          </div>
+          <button id="setAsChangedBtn" class="btn-secondary" style="display:none;">Use as Changed Doc</button>
+        </div>
+      </section>
+
+      <!-- C. COMPLIANCE REPORT -->
+      <section class="report-section" id="reportSection">
+        <div class="report-header">
+          <div>
+            <h2>Potential Compliance Impact Report</h2>
+            <p style="font-size:12px; color:var(--text-muted);" id="reportSubtitle">
+              Run impact analysis to evaluate connected documents and regulatory review priorities.
+            </p>
+          </div>
         </div>
 
-        <div class="panel-card">
-          <h3>Compliance Impact Report</h3>
-          <div class="report-box" id="report-box"></div>
+        <div class="disclaimer-box">
+          <strong>Important — Potential Impact vs. Confirmed Violation:</strong>
+          Syndesmic is a <strong>compliance analysis and dependency-mapping tool, not an automated legal determination or regulatory ruling</strong>. Highlighted items represent <em>potential compliance impacts</em> requiring human legal, privacy, or security review—not confirmed legal violations.
         </div>
-      </div>
-    </section>
+
+        <div class="report-summary-grid" id="reportSummary"></div>
+        <div class="impact-cards" id="impactCards"></div>
+      </section>
+    </div>
   </main>
 
-  <section class="workspace hidden" id="view-files">
-    <div class="panel-card">
-      <h3>Stored Custom Internal Documents</h3>
-      <p style="font-size: 13px; color: var(--muted);">
-        Uploaded PDFs and text files are parsed locally in your browser and saved in local storage. Click any row to load it into the Explorer.
-      </p>
-      <table class="stored-table">
-        <thead>
-          <tr>
-            <th>Document Name</th>
-            <th>Anchor</th>
-            <th>Action</th>
-          </tr>
-        </thead>
-        <tbody id="stored-tbody"></tbody>
-      </table>
-    </div>
-  </section>
-
-  <section class="workspace hidden" id="view-settings">
-    <div class="panel-card" style="max-width: 540px;">
-      <h3>Session Settings</h3>
-      <p style="font-size: 13px; color: var(--muted);">
-        No API keys are hardcoded. Any optional key typed here stays only in memory for this browser tab until refreshed.
-      </p>
-      <div>
-        <label for="session-key">Optional Session API Key (In-Memory Only)</label>
-        <input type="password" id="session-key" placeholder="Not stored in code or disk" />
-      </div>
-      <div>
-        <button class="btn" id="clear-session-key" type="button">Clear Session Key</button>
-      </div>
-    </div>
-  </section>
+  <div id="hoverTooltip" class="tooltip" role="tooltip">
+    <div id="ttTitle" class="tooltip-title"></div>
+    <div id="ttMeta" class="tooltip-meta"></div>
+    <div id="ttDesc" class="tooltip-desc"></div>
+  </div>
 
   <script>
     if (window.pdfjsLib) {
@@ -525,392 +855,777 @@
         "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
     }
 
-    const STORAGE_KEY = "syndesmic_ring_internal_docs_v1";
-    let sessionApiKey = "";
-
-    const defaultInternalDocs = [
+    // --- Initial Dataset (HIPAA Anchors + Internal & Vendor Documents) ---
+    const initialAnchors = [
       {
-        id: "01_MHT_Customer_BAA",
-        name: "01_MHT_Customer_BAA",
-        anchor: "HIPAA § 164.502",
-        summary: "Governs permitted PHI uses, disclosures, and downstream model-tuning restrictions.",
-        clause: "Customer BAA requires written authorization before secondary analytics or model training using PHI."
+        id: "anchor_164_502",
+        shortLabel: "§ 164.502",
+        fullName: "45 CFR § 164.502 — Uses and Disclosures of PHI",
+        type: "anchor",
+        ref: "45 CFR § 164.502(a)–(b)",
+        summary: "Governs permissible uses/disclosures of PHI, minimum necessary standard, and secondary-use restrictions.",
+        excerpt: "A covered entity or business associate must make reasonable efforts to limit PHI use, disclosure, or request to the minimum necessary."
       },
       {
-        id: "04_MHT_Cloud_Subcontractor_Agreement",
-        name: "04_MHT_Cloud_Subcontractor_Agreement",
-        anchor: "HIPAA § 164.312",
-        summary: "Covers encryption at rest/in transit and prohibits unencrypted offline tablet exports.",
-        clause: "Subcontractors must encrypt PHI at rest and prohibit unencrypted offline tablet or local storage exports."
+        id: "anchor_164_312",
+        shortLabel: "§ 164.312",
+        fullName: "45 CFR § 164.312 — Technical Safeguards",
+        type: "anchor",
+        ref: "45 CFR § 164.312(a)–(e)",
+        summary: "Covers access controls, audit controls, integrity controls, authentication, and transmission security for ePHI.",
+        excerpt: "Implement technical policies and procedures for electronic information systems that maintain ePHI to allow access only to authorized persons."
       },
       {
-        id: "05_MHT_AI_Governance_Policy",
-        name: "05_MHT_AI_Governance_Policy",
-        anchor: "HIPAA § 164.502",
-        summary: "Sets retention caps and approval rules for AI model tuning and secondary reuse.",
-        clause: "Clinical audio and transcripts cannot be used to fine-tune models without explicit approval."
-      },
-      {
-        id: "12_MHT_Deidentification_Standard",
-        name: "12_MHT_Deidentification_Standard",
-        anchor: "HIPAA § 164.312",
-        summary: "Defines identifier removal and technical safeguard checks prior to export.",
-        clause: "All required identifiers must be stripped and safeguarded before any off-network export."
+        id: "anchor_164_504",
+        shortLabel: "§ 164.504",
+        fullName: "45 CFR § 164.504 — Business Associate Contracts",
+        type: "anchor",
+        ref: "45 CFR § 164.504(e)",
+        summary: "Requires written BAA safeguards ensuring subcontractors adhere to the same PHI restrictions and reporting duties.",
+        excerpt: "A contract between a covered entity and a business associate must establish permitted and required uses and disclosures of PHI."
       }
     ];
 
-    function loadCustomDocs() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        return raw ? JSON.parse(raw) : [];
-      } catch {
-        return [];
+    let documents = [
+      {
+        id: "doc_ai_gov",
+        shortLabel: "AI Gov Policy",
+        fullName: "05_MHT_AI_Governance_Policy.pdf",
+        type: "doc",
+        clauseRef: "Section 5.1 — External LLM Routing",
+        anchors: ["anchor_164_502", "anchor_164_312"],
+        clauseText:
+          "Clinical summary notes may be routed to external LLM inference endpoints when de-identification tags are applied, subject to quarterly vendor audit.",
+        excerpt:
+          "Section 5.1: External LLM endpoints may process clinical notes if PHI fields are masked prior to API dispatch."
+      },
+      {
+        id: "doc_baa",
+        shortLabel: "Customer BAA",
+        fullName: "01_MHT_Customer_BAA.docx",
+        type: "doc",
+        clauseRef: "Section 4.2 — Permitted Uses & Subcontractors",
+        anchors: ["anchor_164_502", "anchor_164_504"],
+        clauseText:
+          "Business Associate shall not use or disclose PHI other than as permitted or required by this Agreement or as required by law, and shall flow down obligations to subcontractors.",
+        excerpt:
+          "Section 4.2: No secondary model training or analytics reuse of PHI without explicit written authorization."
+      },
+      {
+        id: "doc_subcontractor",
+        shortLabel: "Cloud Sub-BAA",
+        fullName: "04_MHT_Cloud_Subcontractor_Agreement.pdf",
+        type: "doc",
+        clauseRef: "Section 8.1 — Subprocessor & Data Residency",
+        anchors: ["anchor_164_502", "anchor_164_504", "anchor_164_312"],
+        clauseText:
+          "Subprocessor agrees to maintain encryption at rest and in transit and notify Meridian prior to onboarding any downstream AI or hosting sub-tier.",
+        excerpt:
+          "Section 8.1: Downstream sub-processors require prior notice and equivalent HIPAA safeguard commitments."
+      },
+      {
+        id: "doc_sec_policy",
+        shortLabel: "Security SOP",
+        fullName: "03_MHT_Security_Policy.pdf",
+        type: "doc",
+        clauseRef: "Section 2.1 — Access & Local Cache Controls",
+        anchors: ["anchor_164_312"],
+        clauseText:
+          "Workstations and API gateways must enforce role-based access control, TLS 1.2+ in transit, and prohibit unencrypted temporary caching of ePHI.",
+        excerpt:
+          "Section 2.1: Local temporary caches holding ePHI must be encrypted and purged automatically upon session close."
+      },
+      {
+        id: "doc_incident_sop",
+        shortLabel: "Breach SOP",
+        fullName: "07_MHT_Incident_Response_SOP.md",
+        type: "doc",
+        clauseRef: "Section 3.3 — Sub-tier Security Event Escalation",
+        anchors: ["anchor_164_504", "anchor_164_312"],
+        clauseText:
+          "Any suspected unauthorized access or unapproved data exposure involving a vendor or sub-processor must be escalated within 24 hours for risk assessment.",
+        excerpt:
+          "Section 3.3: Escalate potential unauthorized disclosures across vendor and sub-processor chains within 24 hours."
       }
+    ];
+
+    // Direct & anchor-linked relationships
+    let edges = [
+      { from: "doc_ai_gov", to: "anchor_164_502", relation: "triggers_minimum_necessary_check", clause: "Section 5.1 ↔ § 164.502(b)" },
+      { from: "doc_ai_gov", to: "anchor_164_312", relation: "requires_technical_safeguard_review", clause: "Section 5.1 ↔ § 164.312(e)(1)" },
+      { from: "doc_ai_gov", to: "doc_baa", relation: "constrains_permitted_use", clause: "AI Gov Sec. 5.1 → BAA Sec. 4.2" },
+      { from: "doc_ai_gov", to: "doc_subcontractor", relation: "propagates_subprocessor_scope", clause: "AI Gov Sec. 5.1 → Sub-BAA Sec. 8.1" },
+      { from: "doc_ai_gov", to: "doc_sec_policy", relation: "depends_on_cache_encryption", clause: "AI Gov Sec. 5.1 → Sec. SOP Sec. 2.1" },
+      { from: "doc_baa", to: "anchor_164_502", relation: "implements_use_restriction", clause: "BAA Sec. 4.2 ↔ § 164.502(a)" },
+      { from: "doc_baa", to: "anchor_164_504", relation: "satisfies_baa_flowdown", clause: "BAA Sec. 4.2 ↔ § 164.504(e)(1)(ii)" },
+      { from: "doc_baa", to: "doc_subcontractor", relation: "flows_down_baa_terms", clause: "BAA Sec. 4.2 → Sub-BAA Sec. 8.1" },
+      { from: "doc_subcontractor", to: "anchor_164_504", relation: "subcontractor_compliance_link", clause: "Sub-BAA Sec. 8.1 ↔ § 164.504(e)(2)" },
+      { from: "doc_subcontractor", to: "anchor_164_312", relation: "encryption_safeguard_link", clause: "Sub-BAA Sec. 8.1 ↔ § 164.312(a)(2)(iv)" },
+      { from: "doc_subcontractor", to: "doc_incident_sop", relation: "triggers_event_escalation", clause: "Sub-BAA Sec. 8.1 → Breach SOP Sec. 3.3" },
+      { from: "doc_sec_policy", to: "anchor_164_312", relation: "enforces_access_and_encryption", clause: "Sec. SOP Sec. 2.1 ↔ § 164.312" },
+      { from: "doc_incident_sop", to: "anchor_164_504", relation: "reporting_obligation_link", clause: "Breach SOP Sec. 3.3 ↔ § 164.504(e)(1)(ii)(C)" }
+    ];
+
+    // --- State ---
+    let selectedChangedDocId = documents[0].id;
+    let selectedAnchorId = initialAnchors[0].id;
+    let inspectedNodeId = documents[0].id;
+    let affectedIds = new Set();
+    let lastReportItems = [];
+
+    // Pan & Zoom state
+    let viewState = {
+      scale: 1,
+      tx: 0,
+      ty: 0,
+      isPanning: false,
+      startX: 0,
+      startY: 0
+    };
+
+    // --- DOM References ---
+    const changedDocSelect = document.getElementById("changedDocSelect");
+    const anchorSelect = document.getElementById("anchorSelect");
+    const clauseTitleInput = document.getElementById("clauseTitleInput");
+    const clauseEditor = document.getElementById("clauseEditor");
+    const dropZone = document.getElementById("dropZone");
+    const fileInput = document.getElementById("fileInput");
+    const uploadedList = document.getElementById("uploadedList");
+    const runAnalysisBtn = document.getElementById("runAnalysisBtn");
+
+    const svgEl = document.getElementById("graphSvg");
+    const viewportGroup = document.getElementById("viewportGroup");
+    const edgesLayer = document.getElementById("edgesLayer");
+    const nodesLayer = document.getElementById("nodesLayer");
+    const tooltipEl = document.getElementById("hoverTooltip");
+    const ttTitle = document.getElementById("ttTitle");
+    const ttMeta = document.getElementById("ttMeta");
+    const ttDesc = document.getElementById("ttDesc");
+
+    const detailName = document.getElementById("detailName");
+    const detailBadge = document.getElementById("detailBadge");
+    const detailMeta = document.getElementById("detailMeta");
+    const detailExcerpt = document.getElementById("detailExcerpt");
+    const setAsChangedBtn = document.getElementById("setAsChangedBtn");
+
+    const reportSubtitle = document.getElementById("reportSubtitle");
+    const reportSummary = document.getElementById("reportSummary");
+    const impactCards = document.getElementById("impactCards");
+
+    // --- Initialization & UI Sync ---
+    function populateSelectors() {
+      changedDocSelect.innerHTML = documents
+        .map((d) => `<option value="${d.id}">${escapeHtml(d.fullName)}</option>`)
+        .join("");
+      changedDocSelect.value = selectedChangedDocId;
+
+      anchorSelect.innerHTML = initialAnchors
+        .map((a) => `<option value="${a.id}">${escapeHtml(a.fullName)}</option>`)
+        .join("");
+      anchorSelect.value = selectedAnchorId;
+
+      syncClauseEditorFromDoc(selectedChangedDocId);
     }
 
-    function saveCustomDocs(docs) {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(docs));
-      } catch {
-        // Ignore storage errors
-      }
-    }
-
-    let customDocs = loadCustomDocs();
-
-    function getAllDocs() {
-      return [...defaultInternalDocs, ...customDocs];
-    }
-
-    const docSelect = document.getElementById("doc-select");
-    const anchorSelect = document.getElementById("anchor-select");
-    const clauseInput = document.getElementById("clause-input");
-    const runBtn = document.getElementById("run-btn");
-    const resetBtn = document.getElementById("reset-btn");
-    const statusBadge = document.getElementById("status-badge");
-    const dropzone = document.getElementById("dropzone");
-    const fileInput = document.getElementById("file-input");
-    const canvas = document.getElementById("ringGraph");
-    const ctx = canvas.getContext("2d");
-
-    let hitTargets = [];
-
-    function populateDocSelect(selectedId) {
-      const docs = getAllDocs();
-      docSelect.innerHTML = "";
-      for (const doc of docs) {
-        const opt = document.createElement("option");
-        opt.value = doc.id;
-        opt.textContent = doc.name;
-        docSelect.appendChild(opt);
-      }
-      if (selectedId && docs.some((d) => d.id === selectedId)) {
-        docSelect.value = selectedId;
-      }
-    }
-
-    function syncFormFromSelectedDoc() {
-      const docs = getAllDocs();
-      const doc = docs.find((d) => d.id === docSelect.value) || docs[0];
+    function syncClauseEditorFromDoc(docId) {
+      const doc = documents.find((d) => d.id === docId);
       if (!doc) return;
-      anchorSelect.value = doc.anchor || "HIPAA § 164.502";
-      clauseInput.value = doc.clause || "";
+      clauseTitleInput.value = doc.clauseRef || "Relevant Clause";
+      clauseEditor.value = doc.clauseText || "";
     }
 
-    function drawRingGraph(activeDoc, activeAnchor, affectedInternalDocs, allInternalDocs) {
-      const dpr = window.devicePixelRatio || 1;
-      const rect = canvas.getBoundingClientRect();
-      const width = Math.max(480, Math.floor(rect.width || 860));
-      const height = 410;
-      canvas.width = width * dpr;
-      canvas.height = height * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-      ctx.clearRect(0, 0, width, height);
-      ctx.fillStyle = "#05080f";
-      ctx.fillRect(0, 0, width, height);
-
-      const cx = width / 2;
-      const cy = height / 2 + 8;
-      const innerR = 66;
-      const middleR = 122;
-      const outerR = 174;
-
-      // Concentric dashed rings matching the circular ring diagram
-      [innerR, middleR, outerR].forEach((r) => {
-        ctx.save();
-        ctx.beginPath();
-        ctx.arc(cx, cy, r, 0, Math.PI * 2);
-        ctx.strokeStyle = "rgba(147, 169, 196, 0.24)";
-        ctx.setLineDash([5, 5]);
-        ctx.lineWidth = 1.2;
-        ctx.stroke();
-        ctx.restore();
-      });
-
-      const affectedIds = new Set(affectedInternalDocs.map((d) => d.id));
-      const otherInternalDocs = allInternalDocs.filter(
-        (d) => d.id !== activeDoc.id && !affectedIds.has(d.id)
-      );
-
-      // Anchor node on inner ring
-      const anchorPos = { x: cx, y: cy - innerR };
-
-      // Changed internal doc on outer ring
-      const changedPos = { x: cx, y: cy - outerR };
-
-      // Affected internal docs placed cleanly around middle/outer ring
-      const nodesToDraw = [];
-
-      // Other internal docs (muted nodes)
-      otherInternalDocs.forEach((doc, i) => {
-        const angle = (Math.PI * 0.72) + i * 0.45;
-        nodesToDraw.push({
-          id: doc.id,
-          label: doc.name,
-          x: cx + Math.cos(angle) * middleR,
-          y: cy + Math.sin(angle) * middleR,
-          color: "#475569",
-          role: "other",
-          radius: 8
-        });
-      });
-
-      // Affected internal docs (highlighted green)
-      affectedInternalDocs.forEach((doc, i) => {
-        const spread = Math.max(1, affectedInternalDocs.length);
-        const startAngle = -Math.PI * 0.15;
-        const endAngle = Math.PI * 0.65;
-        const t = spread === 1 ? 0.25 : i / (spread - 1);
-        const angle = startAngle + t * (endAngle - startAngle);
-        nodesToDraw.push({
-          id: doc.id,
-          label: doc.name,
-          x: cx + Math.cos(angle) * outerR,
-          y: cy + Math.sin(angle) * outerR,
-          color: "#34d399",
-          role: "affected",
-          radius: 10
-        });
-      });
-
-      // Draw edges: Changed Doc -> Shared Anchor -> Affected Internal Docs
-      for (const n of nodesToDraw) {
-        if (n.role === "affected") {
-          ctx.beginPath();
-          ctx.moveTo(anchorPos.x, anchorPos.y);
-          ctx.lineTo(n.x, n.y);
-          ctx.strokeStyle = "rgba(52, 211, 153, 0.75)";
-          ctx.lineWidth = 2.2;
-          ctx.stroke();
-        }
-      }
-
-      ctx.beginPath();
-      ctx.moveTo(changedPos.x, changedPos.y);
-      ctx.lineTo(anchorPos.x, anchorPos.y);
-      ctx.strokeStyle = "rgba(248, 113, 113, 0.85)";
-      ctx.lineWidth = 2.4;
-      ctx.stroke();
-
-      hitTargets = [];
-
-      // Draw other & affected internal doc nodes
-      for (const n of nodesToDraw) {
-        drawNodeCircle(n.x, n.y, n.radius, n.color, n.label);
-        hitTargets.push({ id: n.id, x: n.x, y: n.y, r: n.radius + 8 });
-      }
-
-      // Draw shared anchor node
-      drawNodeCircle(anchorPos.x, anchorPos.y, 11, "#a855f7", activeAnchor);
-
-      // Draw changed internal doc node
-      drawNodeCircle(changedPos.x, changedPos.y, 11, "#f87171", activeDoc.name);
-      hitTargets.push({ id: activeDoc.id, x: changedPos.x, y: changedPos.y, r: 18 });
+    function shortLabelFor(fullName, fallback) {
+      if (fallback) return fallback;
+      const base = fullName.replace(/\.[^/.]+$/, "").replace(/^\d+_[A-Z]+_/, "");
+      return base.length > 16 ? base.slice(0, 15) + "…" : base;
     }
 
-    function drawNodeCircle(x, y, radius, fill, label) {
-      ctx.beginPath();
-      ctx.arc(x, y, radius, 0, Math.PI * 2);
-      ctx.fillStyle = fill;
-      ctx.fill();
-      ctx.lineWidth = 2;
-      ctx.strokeStyle = "#08111e";
-      ctx.stroke();
-
-      ctx.font = "600 11px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
-      ctx.textAlign = "center";
-      const labelY = y < 140 ? y - radius - 7 : y + radius + 14;
-      const textWidth = ctx.measureText(label).width;
-      ctx.fillStyle = "rgba(5, 8, 15, 0.82)";
-      ctx.fillRect(x - textWidth / 2 - 4, labelY - 10, textWidth + 8, 14);
-      ctx.fillStyle = "#e6eef8";
-      ctx.fillText(label, x, labelY);
-    }
-
-    canvas.addEventListener("click", (e) => {
-      const rect = canvas.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      for (const target of hitTargets) {
-        const dist = Math.hypot(x - target.x, y - target.y);
-        if (dist <= target.r) {
-          docSelect.value = target.id;
-          syncFormFromSelectedDoc();
-          renderAnalysis();
-          break;
-        }
+    // --- File Upload Handling (PDF + TXT/MD/JSON) ---
+    dropZone.addEventListener("click", () => fileInput.click());
+    dropZone.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        fileInput.click();
       }
     });
 
-    function renderAnalysis() {
-      const allDocs = getAllDocs();
-      const activeDoc = allDocs.find((d) => d.id === docSelect.value) || allDocs[0];
-      const activeAnchor = anchorSelect.value;
-      const clauseText = clauseInput.value.trim();
+    dropZone.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      dropZone.classList.add("dragover");
+    });
 
-      const affectedInternalDocs = allDocs.filter(
-        (d) => d.id !== activeDoc.id && d.anchor === activeAnchor
-      );
+    dropZone.addEventListener("dragleave", () => {
+      dropZone.classList.remove("dragover");
+    });
 
-      document.getElementById("metric-source").textContent = activeDoc.name;
-      document.getElementById("metric-anchor").textContent = activeAnchor;
-      document.getElementById("metric-affected").textContent = String(affectedInternalDocs.length);
-      document.getElementById("metric-stored").textContent = String(customDocs.length);
-
-      drawRingGraph(activeDoc, activeAnchor, affectedInternalDocs, allDocs);
-
-      const affectedList = document.getElementById("affected-list");
-      affectedList.innerHTML = "";
-      if (affectedInternalDocs.length === 0) {
-        affectedList.innerHTML = `<li class="doc-item"><strong>None</strong><span>No other internal documents share ${escapeHtml(activeAnchor)}.</span></li>`;
-      } else {
-        for (const item of affectedInternalDocs) {
-          const li = document.createElement("li");
-          li.className = "doc-item";
-          li.innerHTML = `<strong>${escapeHtml(item.name)}</strong><span>${escapeHtml(item.summary)}</span>`;
-          affectedList.appendChild(li);
-        }
+    dropZone.addEventListener("drop", async (e) => {
+      e.preventDefault();
+      dropZone.classList.remove("dragover");
+      if (e.dataTransfer.files?.length) {
+        await handleUploadedFiles(Array.from(e.dataTransfer.files));
       }
+    });
 
-      const modeNote = sessionApiKey ? "Session API key active in memory." : "Local browser analysis (no external call).";
-      document.getElementById("report-box").textContent =
-        `Changed Internal Document: ${activeDoc.name}\n` +
-        `Linked Anchor: ${activeAnchor}\n` +
-        `Affected Internal Documents Only (${affectedInternalDocs.length}): ${
-          affectedInternalDocs.map((d) => d.name).join(", ") || "None"
-        }\n\n` +
-        `Reviewed Clause:\n"${clauseText || "No clause text entered."}"\n\n` +
-        `Summary: Changes to ${activeDoc.name} route through ${activeAnchor} and affect ${affectedInternalDocs.length} other internal document(s). (${modeNote})`;
-
-      const hasRisk = /(24 months|fine-tune|model|local tablet|offline|without.*approval|opt-out)/i.test(clauseText);
-      statusBadge.className = hasRisk ? "status-pill warn" : "status-pill ok";
-      statusBadge.textContent = hasRisk
-        ? "Potential Policy Tension Detected"
-        : "Blast Radius Updated";
-    }
+    fileInput.addEventListener("change", async (e) => {
+      if (e.target.files?.length) {
+        await handleUploadedFiles(Array.from(e.target.files));
+        fileInput.value = "";
+      }
+    });
 
     async function extractTextFromFile(file) {
       const lower = file.name.toLowerCase();
-      if (lower.endsWith(".pdf") || file.type === "application/pdf") {
-        if (!window.pdfjsLib) {
-          return `[PDF uploaded: ${file.name} — PDF text parser unavailable offline]`;
-        }
-        const buffer = await file.arrayBuffer();
-        const pdf = await pdfjsLib.getDocument({ data: buffer }).promise;
-        const parts = [];
-        for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
-          const page = await pdf.getPage(pageNum);
+      if (lower.endsWith(".pdf") && window.pdfjsLib) {
+        const arrayBuffer = await file.arrayBuffer();
+        const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+        let combined = "";
+        const maxPages = Math.min(pdf.numPages, 15);
+        for (let i = 1; i <= maxPages; i++) {
+          const page = await pdf.getPage(i);
           const content = await page.getTextContent();
-          const pageText = content.items.map((item) => item.str || "").join(" ");
-          if (pageText.trim()) parts.push(pageText.trim());
+          combined += content.items.map((item) => item.str).join(" ") + "\n";
         }
-        return parts.join("\n\n") || `[PDF uploaded: ${file.name}]`;
+        return combined.trim() || `Extracted PDF metadata for ${file.name} (${pdf.numPages} pages).`;
       }
       return await file.text();
     }
 
-    async function handleFiles(fileList) {
-      const files = Array.from(fileList || []);
-      if (!files.length) return;
+    function inferAnchorsFromText(text, fallbackAnchorId) {
+      const t = text.toLowerCase();
+      const matched = new Set([fallbackAnchorId]);
+      if (t.includes("164.502") || t.includes("minimum necessary") || t.includes("disclosure") || t.includes("ai") || t.includes("llm")) {
+        matched.add("anchor_164_502");
+      }
+      if (t.includes("164.312") || t.includes("encrypt") || t.includes("access control") || t.includes("security") || t.includes("cache")) {
+        matched.add("anchor_164_312");
+      }
+      if (t.includes("164.504") || t.includes("baa") || t.includes("subcontractor") || t.includes("subprocessor") || t.includes("business associate")) {
+        matched.add("anchor_164_504");
+      }
+      return Array.from(matched);
+    }
 
-      statusBadge.className = "status-pill ok";
-      statusBadge.textContent = `Reading ${files.length} file(s)...`;
-
-      let lastId = null;
+    async function handleUploadedFiles(files) {
       for (const file of files) {
         try {
-          const text = (await extractTextFromFile(file)).trim();
-          const cleanName = file.name.replace(/\.[^.]+$/, "");
-          const inferredAnchor = /encrypt|tablet|export|key|access|164\.312|safeguard/i.test(text)
-            ? "HIPAA § 164.312"
-            : "HIPAA § 164.502";
-          const id = `doc_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
-          const snippet = text.replace(/\s+/g, " ").slice(0, 140) || "Uploaded internal document.";
-          customDocs.push({
+          const rawText = await extractTextFromFile(file);
+          const cleanSnippet = rawText.replace(/\s+/g, " ").trim().slice(0, 360);
+          const id = "doc_up_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6);
+          const inferredAnchors = inferAnchorsFromText(rawText, anchorSelect.value || "anchor_164_502");
+
+          const newDoc = {
             id,
-            name: cleanName,
-            anchor: inferredAnchor,
-            summary: snippet,
-            clause: text.slice(0, 1200) || `Uploaded content from ${file.name}`
+            shortLabel: shortLabelFor(file.name),
+            fullName: file.name,
+            type: "doc",
+            uploaded: true,
+            clauseRef: "Uploaded Clause — Section 1.0",
+            anchors: inferredAnchors,
+            clauseText: cleanSnippet || `Uploaded supporting document: ${file.name}`,
+            excerpt: cleanSnippet || `Supporting file ${file.name} ingested for dependency mapping.`
+          };
+
+          documents.push(newDoc);
+
+          // Connect uploaded doc to inferred anchors and current changed doc
+          inferredAnchors.forEach((aId) => {
+            edges.push({
+              from: newDoc.id,
+              to: aId,
+              relation: "mapped_to_regulatory_anchor",
+              clause: `${newDoc.clauseRef} ↔ ${aId.replace("anchor_", "§ ").replace(/_/g, ".")}`
+            });
           });
-          lastId = id;
-        } catch {
-          // Skip unreadable file cleanly
+
+          edges.push({
+            from: selectedChangedDocId,
+            to: newDoc.id,
+            relation: "shared_compliance_scope",
+            clause: "Active Change Trace → Supporting Upload"
+          });
+
+          const row = document.createElement("div");
+          row.className = "uploaded-item";
+          row.innerHTML = `
+            <span class="uploaded-item-name" title="${escapeHtml(file.name)}">${escapeHtml(file.name)}</span>
+            <span class="uploaded-item-meta">${Math.max(1, Math.round(file.size / 1024))} KB</span>
+          `;
+          uploadedList.prepend(row);
+        } catch (err) {
+          const row = document.createElement("div");
+          row.className = "uploaded-item";
+          row.innerHTML = `
+            <span class="uploaded-item-name">${escapeHtml(file.name)}</span>
+            <span class="uploaded-item-meta" style="color:#fca5a5;">Read error</span>
+          `;
+          uploadedList.prepend(row);
         }
       }
 
-      saveCustomDocs(customDocs);
-      if (lastId) {
-        populateDocSelect(lastId);
-        syncFormFromSelectedDoc();
-      }
-      renderStoredFilesTable();
-      renderAnalysis();
+      populateSelectors();
+      runImpactAnalysis();
     }
 
-    function renderStoredFilesTable() {
-      document.getElementById("stored-count").textContent = String(customDocs.length);
-      document.getElementById("metric-stored").textContent = String(customDocs.length);
-      const tbody = document.getElementById("stored-tbody");
-      tbody.innerHTML = "";
-      if (!customDocs.length) {
-        tbody.innerHTML = `<tr><td colspan="3" style="color: var(--muted);">No uploaded custom internal documents yet.</td></tr>`;
+    // --- Impact Analysis Engine ---
+    function runImpactAnalysis() {
+      selectedChangedDocId = changedDocSelect.value;
+      selectedAnchorId = anchorSelect.value;
+
+      // Save edits from Step 3 into active document
+      const activeDoc = documents.find((d) => d.id === selectedChangedDocId);
+      if (activeDoc) {
+        activeDoc.clauseRef = clauseTitleInput.value.trim() || activeDoc.clauseRef;
+        activeDoc.clauseText = clauseEditor.value.trim() || activeDoc.clauseText;
+        activeDoc.excerpt = activeDoc.clauseText.slice(0, 220);
+        if (!activeDoc.anchors.includes(selectedAnchorId)) {
+          activeDoc.anchors.push(selectedAnchorId);
+        }
+      }
+
+      const newAffected = new Set();
+      const reportEntries = [];
+
+      documents.forEach((doc) => {
+        if (doc.id === selectedChangedDocId) return;
+
+        // Check direct edges between changedDoc and doc, or shared anchor with selectedAnchorId
+        const directEdge = edges.find(
+          (e) =>
+            (e.from === selectedChangedDocId && e.to === doc.id) ||
+            (e.from === doc.id && e.to === selectedChangedDocId)
+        );
+        const sharesSelectedAnchor = doc.anchors.includes(selectedAnchorId);
+
+        if (directEdge || sharesSelectedAnchor) {
+          newAffected.add(doc.id);
+
+          const anchorObj = initialAnchors.find((a) => a.id === selectedAnchorId) || initialAnchors[0];
+          const clauseTextLower = (activeDoc?.clauseText || "").toLowerCase();
+
+          let severity = "Medium";
+          if (
+            clauseTextLower.includes("unencrypted") ||
+            clauseTextLower.includes("no encryption") ||
+            clauseTextLower.includes("public") ||
+            clauseTextLower.includes("sub-processor") ||
+            clauseTextLower.includes("llm") ||
+            directEdge
+          ) {
+            severity = "High";
+          } else if (!directEdge && sharesSelectedAnchor) {
+            severity = "Low";
+          }
+
+          const triggerClause = directEdge
+            ? directEdge.clause
+            : `${activeDoc.clauseRef} & ${doc.clauseRef} (${anchorObj.shortLabel})`;
+
+          const whyAffected = directEdge
+            ? `Connected via dependency relationship ("${directEdge.relation.replace(/_/g, " ")}") when "${activeDoc.fullName}" is modified under ${anchorObj.shortLabel}.`
+            : `Shares regulatory scope under ${anchorObj.shortLabel}, meaning revisions to "${activeDoc.fullName}" may require alignment with ${doc.clauseRef}.`;
+
+          const humanReview =
+            severity === "High"
+              ? `Privacy counsel and security lead should review ${doc.clauseRef} to verify permissible use boundaries, safeguard continuity, and any required notice or amendment language.`
+              : `Compliance reviewer should verify that ${doc.clauseRef} remains consistent with the updated wording in ${activeDoc.clauseRef}.`;
+
+          reportEntries.push({
+            doc,
+            severity,
+            whyAffected,
+            triggerClause,
+            humanReview,
+            regRef: `${anchorObj.fullName} (${anchorObj.ref})`
+          });
+        }
+      });
+
+      // Sort High -> Medium -> Low
+      const order = { High: 0, Medium: 1, Low: 2 };
+      reportEntries.sort((a, b) => order[a.severity] - order[b.severity]);
+
+      affectedIds = newAffected;
+      lastReportItems = reportEntries;
+
+      renderGraph();
+      renderNodeDetails(inspectedNodeId);
+      renderComplianceReport(activeDoc, reportEntries);
+    }
+
+    // --- Graph Layout & Rendering (Zoom, Pan, Hover, Click, Distinct Anchor, Prominent Affected) ---
+    function computeNodePositions() {
+      const positions = {};
+      const width = 920;
+
+      // Top row: HIPAA Anchors (visually distinct diamond shape + amber accent)
+      const anchorY = 82;
+      initialAnchors.forEach((a, idx) => {
+        const spacing = width / (initialAnchors.length + 1);
+        positions[a.id] = { x: spacing * (idx + 1), y: anchorY };
+      });
+
+      // Lower rows: Internal & Vendor Documents arranged cleanly in two staggered bands
+      const row1Y = 215;
+      const row2Y = 335;
+      const row1Docs = documents.filter((_, i) => i % 2 === 0);
+      const row2Docs = documents.filter((_, i) => i % 2 === 1);
+
+      row1Docs.forEach((d, idx) => {
+        const spacing = width / (row1Docs.length + 1);
+        positions[d.id] = { x: spacing * (idx + 1), y: row1Y };
+      });
+
+      row2Docs.forEach((d, idx) => {
+        const spacing = width / (row2Docs.length + 1);
+        positions[d.id] = { x: spacing * (idx + 1), y: row2Y };
+      });
+
+      return positions;
+    }
+
+    function applyTransform() {
+      viewportGroup.setAttribute(
+        "transform",
+        `translate(${viewState.tx}, ${viewState.ty}) scale(${viewState.scale})`
+      );
+    }
+
+    function renderGraph() {
+      const positions = computeNodePositions();
+      const allNodes = [...initialAnchors, ...documents];
+
+      edgesLayer.innerHTML = "";
+      nodesLayer.innerHTML = "";
+
+      // Draw edges
+      edges.forEach((edge) => {
+        const pFrom = positions[edge.from];
+        const pTo = positions[edge.to];
+        if (!pFrom || !pTo) return;
+
+        const isAnchorEdge = edge.to.startsWith("anchor_") || edge.from.startsWith("anchor_");
+        const isHighlighted =
+          (edge.from === selectedChangedDocId && affectedIds.has(edge.to)) ||
+          (edge.to === selectedChangedDocId && affectedIds.has(edge.from)) ||
+          (edge.from === selectedChangedDocId && edge.to === selectedAnchorId) ||
+          (affectedIds.has(edge.from) && edge.to === selectedAnchorId);
+
+        const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+        line.setAttribute("x1", pFrom.x);
+        line.setAttribute("y1", pFrom.y);
+        line.setAttribute("x2", pTo.x);
+        line.setAttribute("y2", pTo.y);
+
+        let cls = "edge-line";
+        let marker = "url(#arrowNormal)";
+        if (isHighlighted) {
+          cls += " highlighted";
+          marker = "url(#arrowAffected)";
+        } else if (isAnchorEdge) {
+          cls += " anchor-edge";
+          marker = "url(#arrowAnchor)";
+        }
+
+        line.setAttribute("class", cls);
+        line.setAttribute("marker-end", marker);
+        edgesLayer.appendChild(line);
+      });
+
+      // Draw nodes
+      allNodes.forEach((node) => {
+        const pos = positions[node.id];
+        if (!pos) return;
+
+        const isAnchor = node.type === "anchor";
+        const isChanged = node.id === selectedChangedDocId;
+        const isAffected = affectedIds.has(node.id);
+        const isSelectedAnchor = node.id === selectedAnchorId;
+
+        const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+        g.setAttribute("class", "node-group");
+        g.setAttribute("transform", `translate(${pos.x}, ${pos.y})`);
+
+        if (isAnchor) {
+          // Visually distinct rotated diamond + outer ring for HIPAA Anchors
+          const outer = document.createElementNS("http://www.w3.org/2000/svg", "polygon");
+          const s = isSelectedAnchor ? 27 : 23;
+          outer.setAttribute("points", `0,-${s} ${s},0 0,${s} -${s},0`);
+          outer.setAttribute("fill", isSelectedAnchor ? "rgba(245, 158, 11, 0.25)" : "rgba(245, 158, 11, 0.12)");
+          outer.setAttribute("stroke", isSelectedAnchor ? "#fde68a" : "#f59e0b");
+          outer.setAttribute("stroke-width", isSelectedAnchor ? "2.5" : "1.8");
+          g.appendChild(outer);
+
+          const inner = document.createElementNS("http://www.w3.org/2000/svg", "polygon");
+          const r = 14;
+          inner.setAttribute("points", `0,-${r} ${r},0 0,${r} -${r},0`);
+          inner.setAttribute("fill", "#d97706");
+          inner.setAttribute("stroke", "#fef3c7");
+          inner.setAttribute("stroke-width", "1.4");
+          g.appendChild(inner);
+        } else {
+          // Document node: affected docs get prominent glowing ring & larger radius
+          if (isAffected) {
+            const halo = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+            halo.setAttribute("r", "24");
+            halo.setAttribute("fill", "rgba(16, 185, 129, 0.18)");
+            halo.setAttribute("stroke", "#34d399");
+            halo.setAttribute("stroke-width", "2.2");
+            halo.setAttribute("filter", "url(#affectedGlow)");
+            g.appendChild(halo);
+          } else if (isChanged) {
+            const halo = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+            halo.setAttribute("r", "23");
+            halo.setAttribute("fill", "rgba(59, 130, 246, 0.22)");
+            halo.setAttribute("stroke", "#93c5fd");
+            halo.setAttribute("stroke-width", "2");
+            g.appendChild(halo);
+          }
+
+          const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+          circle.setAttribute("r", isAffected ? "17" : "15");
+          circle.setAttribute(
+            "fill",
+            isAffected ? "#059669" : isChanged ? "#2563eb" : "#1e293b"
+          );
+          circle.setAttribute(
+            "stroke",
+            isAffected ? "#a7f3d0" : isChanged ? "#bfdbfe" : "#64748b"
+          );
+          circle.setAttribute("stroke-width", isAffected || isChanged ? "2.2" : "1.6");
+          g.appendChild(circle);
+        }
+
+        // Short label directly below node to avoid overlap
+        const label = document.createElementNS("http://www.w3.org/2000/svg", "text");
+        label.setAttribute("class", "node-label");
+        label.setAttribute("y", isAnchor ? "38" : isAffected ? "36" : "33");
+        label.textContent = node.shortLabel;
+        g.appendChild(label);
+
+        if (isAffected || isChanged || isAnchor) {
+          const sub = document.createElementNS("http://www.w3.org/2000/svg", "text");
+          sub.setAttribute("class", "node-sublabel");
+          sub.setAttribute("y", isAnchor ? "50" : isAffected ? "48" : "45");
+          sub.setAttribute("fill", isAffected ? "#6ee7b7" : isAnchor ? "#fcd34d" : "#93c5fd");
+          sub.textContent = isAnchor ? "HIPAA ANCHOR" : isAffected ? "AFFECTED" : "CHANGED";
+          g.appendChild(sub);
+        }
+
+        // Hover events: show full document/anchor name
+        g.addEventListener("mouseenter", (e) => showTooltip(e, node));
+        g.addEventListener("mousemove", (e) => positionTooltip(e));
+        g.addEventListener("mouseleave", hideTooltip);
+
+        // Click event: reveal details
+        g.addEventListener("click", (e) => {
+          e.stopPropagation();
+          inspectedNodeId = node.id;
+          renderNodeDetails(node.id);
+        });
+
+        nodesLayer.appendChild(g);
+      });
+
+      applyTransform();
+    }
+
+    function showTooltip(event, node) {
+      ttTitle.textContent = node.fullName;
+      ttMeta.textContent =
+        node.type === "anchor"
+          ? `Regulatory Anchor • ${node.ref}`
+          : `${node.clauseRef || "Document"} • ${affectedIds.has(node.id) ? "Potentially Affected" : "Connected Document"}`;
+      ttDesc.textContent = node.summary || node.excerpt || "";
+      tooltipEl.classList.add("visible");
+      positionTooltip(event);
+    }
+
+    function positionTooltip(event) {
+      const pad = 14;
+      const rect = tooltipEl.getBoundingClientRect();
+      let left = event.clientX + pad;
+      let top = event.clientY + pad;
+      if (left + rect.width > window.innerWidth - 10) {
+        left = event.clientX - rect.width - pad;
+      }
+      if (top + rect.height > window.innerHeight - 10) {
+        top = event.clientY - rect.height - pad;
+      }
+      tooltipEl.style.left = `${Math.max(8, left)}px`;
+      tooltipEl.style.top = `${Math.max(8, top)}px`;
+    }
+
+    function hideTooltip() {
+      tooltipEl.classList.remove("visible");
+    }
+
+    function renderNodeDetails(nodeId) {
+      const anchor = initialAnchors.find((a) => a.id === nodeId);
+      const doc = documents.find((d) => d.id === nodeId);
+      const item = anchor || doc;
+      if (!item) return;
+
+      detailName.textContent = item.fullName;
+      detailBadge.style.display = "inline-block";
+
+      if (anchor) {
+        detailBadge.className = "pill pill-anchor";
+        detailBadge.textContent = "HIPAA Anchor";
+        detailMeta.textContent = `Citation: ${anchor.ref} — ${anchor.summary}`;
+        detailExcerpt.style.display = "block";
+        detailExcerpt.textContent = anchor.excerpt;
+        setAsChangedBtn.style.display = "none";
+      } else {
+        const isAff = affectedIds.has(doc.id);
+        detailBadge.className = isAff ? "pill pill-affected" : "pill pill-doc";
+        detailBadge.textContent =
+          doc.id === selectedChangedDocId
+            ? "Selected Changed Doc"
+            : isAff
+            ? "Potentially Affected"
+            : "Internal / Vendor Doc";
+        const linkedAnchors = (doc.anchors || [])
+          .map((id) => initialAnchors.find((a) => a.id === id)?.shortLabel || id)
+          .join(", ");
+        detailMeta.textContent = `${doc.clauseRef} • Linked Anchors: ${linkedAnchors || "None"}`;
+        detailExcerpt.style.display = "block";
+        detailExcerpt.textContent = doc.clauseText || doc.excerpt;
+        setAsChangedBtn.style.display = doc.id !== selectedChangedDocId ? "inline-block" : "none";
+        setAsChangedBtn.onclick = () => {
+          changedDocSelect.value = doc.id;
+          syncClauseEditorFromDoc(doc.id);
+          runImpactAnalysis();
+        };
+      }
+    }
+
+    // --- Compliance Report Rendering ---
+    function renderComplianceReport(activeDoc, entries) {
+      const anchorObj = initialAnchors.find((a) => a.id === selectedAnchorId) || initialAnchors[0];
+      reportSubtitle.textContent = `Baseline analysis for "${activeDoc?.fullName || ""}" anchored on ${anchorObj.fullName}`;
+
+      const highCount = entries.filter((e) => e.severity === "High").length;
+      const medCount = entries.filter((e) => e.severity === "Medium").length;
+
+      reportSummary.innerHTML = `
+        <div class="stat-card">
+          <div class="stat-label">Potentially Affected Docs</div>
+          <div class="stat-val" style="color:#6ee7b7;">${entries.length}</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">High / Medium Potential Severity</div>
+          <div class="stat-val" style="color:#fcd34d;">${highCount} High • ${medCount} Med</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Active Regulatory Anchor</div>
+          <div class="stat-val" style="font-size:13.5px; color:#fde68a;">${escapeHtml(anchorObj.shortLabel)}</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Determination Mode</div>
+          <div class="stat-val" style="font-size:13.5px; color:#93c5fd;">Analysis Only (Not Legal Ruling)</div>
+        </div>
+      `;
+
+      if (!entries.length) {
+        impactCards.innerHTML = `<div class="empty-state">No connected documents matched the current anchor or edge path. Try selecting another document or anchor and running impact analysis.</div>`;
         return;
       }
-      for (const doc of customDocs) {
-        const tr = document.createElement("tr");
-        tr.innerHTML = `
-          <td>${escapeHtml(doc.name)}</td>
-          <td>${escapeHtml(doc.anchor)}</td>
-          <td style="display:flex; gap:8px;">
-            <button class="btn" type="button" data-open="${escapeAttr(doc.id)}">Open</button>
-            <button class="btn" type="button" data-del="${escapeAttr(doc.id)}">Remove</button>
-          </td>
-        `;
-        tbody.appendChild(tr);
-      }
-      tbody.querySelectorAll("[data-open]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const id = btn.getAttribute("data-open");
-          populateDocSelect(id);
-          syncFormFromSelectedDoc();
-          showTab("explorer");
-          renderAnalysis();
-        });
-      });
-      tbody.querySelectorAll("[data-del]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const id = btn.getAttribute("data-del");
-          customDocs = customDocs.filter((d) => d.id !== id);
-          saveCustomDocs(customDocs);
-          populateDocSelect();
-          syncFormFromSelectedDoc();
-          renderStoredFilesTable();
-          renderAnalysis();
-        });
-      });
+
+      impactCards.innerHTML = entries
+        .map(
+          (item) => `
+          <article class="impact-card">
+            <div class="impact-card-top">
+              <div class="impact-doc-name">${escapeHtml(item.doc.fullName)} <span style="color:var(--text-muted); font-weight:400; font-size:12px;">(${escapeHtml(item.doc.clauseRef)})</span></div>
+              <span class="sev-badge sev-${item.severity}">Potential Impact: ${item.severity}</span>
+            </div>
+            <div class="impact-grid">
+              <div>
+                <div class="impact-field-label">Why Document Was Affected</div>
+                <div class="impact-field-val">${escapeHtml(item.whyAffected)}</div>
+              </div>
+              <div>
+                <div class="impact-field-label">Triggering Clause / Relationship</div>
+                <div class="impact-field-val" style="font-family:var(--font-mono); font-size:11.5px;">${escapeHtml(item.triggerClause)}</div>
+              </div>
+              <div>
+                <div class="impact-field-label">Recommended Area for Human Review</div>
+                <div class="impact-field-val">${escapeHtml(item.humanReview)}</div>
+              </div>
+              <div>
+                <div class="impact-field-label">Supporting Regulatory Reference</div>
+                <div class="impact-field-val">${escapeHtml(item.regRef)}</div>
+              </div>
+            </div>
+          </article>
+        `
+        )
+        .join("");
     }
+
+    // --- Zoom & Pan Listeners ---
+    document.getElementById("zoomInBtn").addEventListener("click", () => {
+      viewState.scale = Math.min(2.2, +(viewState.scale + 0.15).toFixed(2));
+      applyTransform();
+    });
+
+    document.getElementById("zoomOutBtn").addEventListener("click", () => {
+      viewState.scale = Math.max(0.55, +(viewState.scale - 0.15).toFixed(2));
+      applyTransform();
+    });
+
+    document.getElementById("resetViewBtn").addEventListener("click", () => {
+      viewState.scale = 1;
+      viewState.tx = 0;
+      viewState.ty = 0;
+      applyTransform();
+    });
+
+    svgEl.addEventListener(
+      "wheel",
+      (e) => {
+        e.preventDefault();
+        const delta = e.deltaY < 0 ? 0.12 : -0.12;
+        viewState.scale = Math.min(2.2, Math.max(0.55, +(viewState.scale + delta).toFixed(2)));
+        applyTransform();
+      },
+      { passive: false }
+    );
+
+    svgEl.addEventListener("mousedown", (e) => {
+      if (e.target.closest(".node-group")) return;
+      viewState.isPanning = true;
+      viewState.startX = e.clientX - viewState.tx;
+      viewState.startY = e.clientY - viewState.ty;
+      svgEl.classList.add("panning");
+    });
+
+    window.addEventListener("mousemove", (e) => {
+      if (!viewState.isPanning) return;
+      viewState.tx = e.clientX - viewState.startX;
+      viewState.ty = e.clientY - viewState.startY;
+      applyTransform();
+    });
+
+    window.addEventListener("mouseup", () => {
+      viewState.isPanning = false;
+      svgEl.classList.remove("panning");
+    });
+
+    // --- Workflow Event Listeners ---
+    changedDocSelect.addEventListener("change", () => {
+      selectedChangedDocId = changedDocSelect.value;
+      inspectedNodeId = selectedChangedDocId;
+      syncClauseEditorFromDoc(selectedChangedDocId);
+      runImpactAnalysis();
+    });
+
+    anchorSelect.addEventListener("change", () => {
+      selectedAnchorId = anchorSelect.value;
+      runImpactAnalysis();
+    });
+
+    runAnalysisBtn.addEventListener("click", runImpactAnalysis);
 
     function escapeHtml(str) {
       return String(str)
@@ -920,83 +1635,9 @@
         .replace(/"/g, "&quot;");
     }
 
-    function escapeAttr(str) {
-      return escapeHtml(str).replace(/'/g, "&#39;");
-    }
-
-    const views = {
-      explorer: document.getElementById("view-explorer"),
-      files: document.getElementById("view-files"),
-      settings: document.getElementById("view-settings")
-    };
-    const tabs = {
-      explorer: document.getElementById("tab-explorer"),
-      files: document.getElementById("tab-files"),
-      settings: document.getElementById("tab-settings")
-    };
-
-    function showTab(name) {
-      Object.keys(views).forEach((k) => {
-        views[k].classList.toggle("hidden", k !== name);
-        tabs[k].classList.toggle("active", k === name);
-      });
-      if (name === "explorer") renderAnalysis();
-    }
-
-    tabs.explorer.addEventListener("click", () => showTab("explorer"));
-    tabs.files.addEventListener("click", () => showTab("files"));
-    tabs.settings.addEventListener("click", () => showTab("settings"));
-
-    docSelect.addEventListener("change", () => {
-      syncFormFromSelectedDoc();
-      renderAnalysis();
-    });
-    anchorSelect.addEventListener("change", renderAnalysis);
-    runBtn.addEventListener("click", renderAnalysis);
-    resetBtn.addEventListener("click", () => {
-      customDocs = [];
-      saveCustomDocs(customDocs);
-      populateDocSelect(defaultInternalDocs[0].id);
-      syncFormFromSelectedDoc();
-      renderStoredFilesTable();
-      renderAnalysis();
-    });
-
-    dropzone.addEventListener("click", () => fileInput.click());
-    dropzone.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        fileInput.click();
-      }
-    });
-    dropzone.addEventListener("dragover", (e) => {
-      e.preventDefault();
-      dropzone.classList.add("dragover");
-    });
-    dropzone.addEventListener("dragleave", () => dropzone.classList.remove("dragover"));
-    dropzone.addEventListener("drop", (e) => {
-      e.preventDefault();
-      dropzone.classList.remove("dragover");
-      handleFiles(e.dataTransfer.files);
-    });
-    fileInput.addEventListener("change", (e) => handleFiles(e.target.files));
-
-    document.getElementById("session-key").addEventListener("input", (e) => {
-      sessionApiKey = e.target.value.trim();
-      renderAnalysis();
-    });
-    document.getElementById("clear-session-key").addEventListener("click", () => {
-      sessionApiKey = "";
-      document.getElementById("session-key").value = "";
-      renderAnalysis();
-    });
-
-    window.addEventListener("resize", renderAnalysis);
-
-    populateDocSelect(defaultInternalDocs[0].id);
-    syncFormFromSelectedDoc();
-    renderStoredFilesTable();
-    renderAnalysis();
+    // Boot
+    populateSelectors();
+    runImpactAnalysis();
   </script>
 </body>
 </html>
